@@ -1,0 +1,18 @@
+/* Baya Systems: live diagrams (c-diagram). Rendered by assets/js/baya-diagram.js. */
+.c-diagram { position: relative; min-width: 0; }
+.c-diagram .c-diagram__svg {
+  display: block; width: 100%; height: auto; max-width: 100%;
+  overflow: visible; text-rendering: geometricPrecision;
+  -webkit-user-select: none; user-select: none;
+}
+.c-diagram .c-diagram__svg text { font-kerning: normal; font-variant-numeric: tabular-nums; }
+.c-diagram .c-diagram__svg g { transform-box: view-box; }
+/* phones: the compact layout is taller; never wider than the host */
+.c-diagram.is-compact .c-diagram__svg { max-width: 520px; margin-inline: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .c-diagram .c-diagram__svg * { transition: none !important; animation: none !important; }
+}
+/* audit 2026-12-14: the SVG sets the host's height (the 16:10 / 4:3 box of the field diagrams cut the fabric diagram off at
+   every width); a compact (tall) layout is capped to the screen height and centred. */
+.elementor .c-diagram:has(> .c-diagram__svg) { aspect-ratio: auto; height: auto }
+.c-diagram.is-compact .c-diagram__svg { max-height: 85svh }

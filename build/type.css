@@ -1,0 +1,117 @@
+
+/* ==========================================================================================================================
+   change 5 (18 Dec 2026, user): our fonts and hierarchy on the zip, from Website/docs/Typography Rules.md (strict sheet, v1.0).
+   Appended LAST into baya-v5.css by brand.py, so it wins over the zip's site.css and the radar tokens.
+   Styles are mapped by ROLE, not by tag (a zip card h3 is the H4 card title). Sizes: desktop >=1200 / tablet 810-1199 / phone <810.
+   Inline sizes in the zip HTML are mapped by brand.py type_inline(); word KPIs get .kpi-w from kpi_words().
+   Left as the zip on purpose (graphics, not text styles): product lockups, logo-wall wordmarks, calendar day numbers, avatar
+   initials, letter badges, film/canvas stages and SVG chart text (they only change family through --h / --b / --m).
+   ========================================================================================================================== */
+
+/* fonts the sheet allows that the zip does not ship (Manrope 500/600/700 come with change 1; Poppins 600 with the zip) */
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(../fonts/poppins-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url(../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+
+/* the three families (sheet §1): Inter -> Manrope, JetBrains Mono -> IBM Plex Mono, Poppins stays; plus the size tokens of §3
+   (same values and names as the 4.0 theme's baya-type.css). Phone values first. */
+:root{--h:Poppins,system-ui,sans-serif;--b:Manrope,system-ui,sans-serif;--m:"IBM Plex Mono",ui-monospace,monospace;
+  --fs-h1:36px;--fs-h2:28px;--fs-h3:20px;--fs-h4:17px;--fs-lede:17px;--fs-body:15px;--fs-kpi:28px}
+/* tablet 810-1199 */
+@media (min-width:810px){:root{--fs-h1:57px;--fs-h2:38px;--fs-h3:24px;--fs-h4:19px;--fs-lede:19px;--fs-body:16px;--fs-kpi:42px}}
+/* desktop >=1200 */
+@media (min-width:1200px){:root{--fs-h1:64px;--fs-h2:44px;--fs-h3:28px;--fs-h4:20px;--fs-lede:20px;--fs-body:17px;--fs-kpi:48px}}
+
+/* Body: Manrope 500, 17/16/15, line height 1.55 (every paragraph inherits it) */
+body{font-family:var(--b);font-weight:500;font-size:var(--fs-body);line-height:1.55}
+/* headings: Poppins 600 only (the zip's h4 was 500). H1/H2 wrap balanced (no widows, sheet §5); card titles wrap "pretty":
+   balance split hyphenated titles in narrow cards ("End-to- / end connectivity") */
+h1,h2,h3,h4{font-family:var(--h);font-weight:600}
+h1,h2{text-wrap:balance}
+h3,h4{text-wrap:pretty}
+/* paragraphs wrap pretty (sheet §5) */
+p{text-wrap:pretty}
+
+/* H1: 64/57/36, 1.05, -0.0375em. One per page, the hero headline (the zip's .hero-grid rule is !important, so this one is too) */
+h1,.hero h1,.hero.short h1,.hero-grid h1{font-size:var(--fs-h1)!important;line-height:1.05;letter-spacing:-.0375em}
+
+/* H2: 44/38/28, 1.05, -0.03em. Every section title, including the zip's smaller product-section h2 (.phead) (audit E8) */
+h2,.phead h2{font-size:var(--fs-h2);line-height:1.05;letter-spacing:-.03em}
+
+/* H4 (card title): 20/19/17, 1.2, -0.0075em. The zip's card h3s and all its h4s, plus card names set in <b>/<dt> */
+h3,h4,.feat h3,.step h4,.pfeat h4,.val h4,.ben h4,.hire h4,.office h4,.bnf-box h4,.prob3>.card>h3,.nskpi>.card>h3,
+.person b,.gloss dt,.cmp2 b.v{font-family:var(--h);font-weight:600;font-size:var(--fs-h4);line-height:1.2;letter-spacing:-.0075em}
+/* H4 (news title): same size, looser 1.3 leading, no tracking (news, resource and announcement cards) */
+.res h3,.list h4,.ann h4{font-size:var(--fs-h4);line-height:1.3;letter-spacing:0}
+
+/* H3: 28/24/20, 1.12, -0.015em. Sub-section heads: radar card title, careers reel slides, people in the bio modal and the large
+   inline h3s (class t-h3 from brand.py) */
+h3.t-h3,.bnf-head h3,.reel-s h3{font-size:var(--fs-h3);line-height:1.12;letter-spacing:-.015em}
+/* a word in a stat cell ("Many", "Repeated") is a sub-head, not a KPI: H3 look (keeps the 17 Dec unify-meter fix) */
+.unify-meter .n{font-family:var(--h);font-weight:600;font-size:var(--fs-h3);line-height:1.12;letter-spacing:-.015em}
+
+/* Lead: Manrope 500, 20/19/17, 1.45. The paragraph under an H1 or H2 */
+.lead,.phead .lead{font-family:var(--b);font-weight:500;font-size:var(--fs-lede);line-height:1.45;letter-spacing:0}
+
+/* Body in cards: the zip shrank card paragraphs to 13.5-15 px; the sheet has one Body for all paragraphs */
+.feat p,.step p,.rows p,.prod p,.pfeat p,.val p,.hire p,.office p,.bio p,.gloss dd,.ben li,.ticks li,.reel-s p,.ns-sub,
+.form input,.form select,.form textarea,.newsletter input{font-family:var(--b);font-size:var(--fs-body);line-height:1.55;letter-spacing:0}
+
+/* Label (sentence): Manrope 500, 14, 1.5. Stat captions, sources and notes, dates, legends, table cells, roles, form labels,
+   dropdown feature text, breadcrumbs */
+footer,.kpis .l,.stats .l,.pstats .l,.unify-meter .l,.bnf-stats p,.cx-stats span,.src,.bnf-note,.res .date,.ann .date,
+.list .d,.list small,.bnf-legend,.ns-legend div,.nsleg,.ttm .t,.spec,.cmp2,.cmp2 td:first-child,.erow,.hbar,.pstate,.bnf-row .bl,
+.person span,.gal-i figcaption,.mega .feature p,.form label,.mq-item span,.segrow b,.ns-hint,.crumbs,.form .ok{
+  font-family:var(--b);font-weight:500;font-size:14px;line-height:1.5;letter-spacing:0;text-transform:none}
+
+/* Caption: Manrope 700, 13, uppercase, 0.06em, 1.4. Tags, chips, card category tags, spec/table heads, menu and footer group
+   titles, sub-nav label, app-window titles, FuSa step dates (all were JetBrains Mono or Poppins in the zip and fail the Mono test) */
+.tag,.chip,.specs .chip,.hero-brands small,.rows .k,.spec th,.cmp2 th,.tab small,.prod .kind,.res .type,.ann .type,.event .cal span,
+.award .yr,.logo-wall>div small,.foot h5,.subnav .lbl,.pkind,.segrow span,.person .more,.reel-loc,.reel-pause,.pillar-badge,
+.wbar,.fusa-steps span{
+  font-family:var(--b);font-weight:700;font-size:13px;line-height:1.4;letter-spacing:.06em;text-transform:uppercase}
+
+/* Eyebrow: Manrope 700, 14, uppercase, 0.08em, 1.2 (was JetBrains Mono 12 / .18em) */
+.eyebrow{font-family:var(--b);font-weight:700;font-size:14px;line-height:1.2;letter-spacing:.08em;text-transform:uppercase}
+/* change C: the eyebrow marker is the 6 px square blue data dot: no rotated diamond, no glow */
+.eyebrow:before{width:6px;height:6px;flex:none;border-radius:0;background:#0086FF;transform:none;box-shadow:none}
+/* same role, same marker: the tick-list bullets (teal diamonds) and the product feature-title markers (rotated squares) */
+.ticks li:before{width:6px;height:6px;margin-top:calc((1.55em - 6px) / 2);border-radius:0;background:#0086FF;transform:none;box-shadow:none}
+.pfeat h4 i{width:6px;height:6px;border-radius:0;background:#0086FF;transform:none;box-shadow:none}
+
+/* Button / link: Manrope 600, 15, 1.2. Buttons, text links, tabs, pills, filters, film controls, sub-nav and A-Z links */
+.btn,.btn-sm,.link,.tab,.pills button,.filter button,.shot-nav button,.film-ctl button,.ns-steps button,.ns-back,.play,.menu .btn,
+.subnav a,.az a,.bnf-nav span{font-family:var(--b);font-weight:600;font-size:15px;line-height:1.2;letter-spacing:0}
+
+/* KPI: IBM Plex Mono 500, 48/42/28, 1.0, -0.02em. Measured values with units */
+.kpis .n,.stats .n,.pstats .n,.big,.bnf-stats b,.ns-read,.paths .count,.cx-stats b{
+  font-family:var(--m);font-weight:500;font-size:var(--fs-kpi);line-height:1;letter-spacing:-.02em}
+/* a word in a KPI slot ("Minutes", "Any") fails the Mono test: same KPI size and weight feel, in Poppins 600 */
+.kpis .n.kpi-w,.stats .n.kpi-w,.pstats .n.kpi-w{font-family:var(--h);font-weight:600;letter-spacing:-.03em}
+
+/* Mono meta: IBM Plex Mono 400, 13, uppercase, 0.06em, 1.5. Counters, chart labels and chart values, diagram block labels
+   (Products .fb "Baya" / "You" blocks; main .fb beats the page's own <style>) */
+.feat .num,.step b,.hire b,.vbars .norm,.vbar-x,.vbar b,.ttm .fill,.rticks,.rticks button,.ns-steps button span,
+.film-ctl span,main .fb{font-family:var(--m);font-weight:400;font-size:13px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase}
+/* the bar value labels keep their bar's white (or the zip's own colour on the 5% bar) */
+.vbar b{color:#fff;margin-bottom:0}
+
+/* footer bar: legal text at 12 px is the one exception the sheet allows (§5) */
+.foot-b{font-family:var(--b);font-weight:500;font-size:12px;line-height:1.5}
+
+/* body contrast (sheet §5): sentence text the zip set in its --dim grey (3.9:1 on the navy) moves to --muted, which has the same
+   luminance as Ink 64 (rgba(255,255,255,.64)). Inline --dim paragraphs are moved by brand.py. Uppercase captions keep --dim. */
+.src,.res .date,.list .d,.ann .date,.ns-hint,.bnf-note,.foot-b{color:var(--muted)}
+
+/* News event dates: the month (above the day) is now a 13 px Caption (was 11 px mono); as an inline line its box ran 4-5 px into
+   the 30 px day number below. A block with 6 px air under it keeps them apart. */
+.event .cal span{display:block;margin-bottom:6px;white-space:nowrap}
+
+/* change 14 (18 Dec 2026, user: "footer menu fonts have mistakes"). Footer roles on the sheet:
+   - menu links = Nav / Button-link: Manrope 600, 15, 1.2 (were Label 500/14/1.5, a body style on a menu). Padding 6 px keeps the zip's ~30 px row.
+   - column titles = Caption (already .foot h5 above); Recognition tag = Caption; award captions = Label 14; legal bar = 12 (§5).
+   - the blurb under the logo = Body (the zip set it inline at 14 px; !important beats that inline size).
+   - the newsletter input = Body 500 (the zip's `font:14px var(--b)` shorthand reset it to 400, a weight we do not load). */
+.foot a{font-family:var(--b);font-weight:600;font-size:15px;line-height:1.2;letter-spacing:0;padding:6px 0}
+.foot .brand p{font-family:var(--b);font-weight:500;font-size:var(--fs-body)!important;line-height:1.55;letter-spacing:0}
+.newsletter input{font-weight:500}

@@ -1,0 +1,32 @@
+/* Baya Systems 4.0: live fields (Technology page). The static/layout half of assets/js/baya-fields.js: the inner-page hero
+ * light field, the nine mini visuals, and the Unified Fabric sticky index + diagram. Everything here reads correctly
+ * without the script (the boxes are plain die surfaces); the script only adds canvases and toggles .is-active. */
+
+/* ---------- Hero light field: a canvas behind the hero content ---------- */
+.elementor .c-pagehero { position: relative; isolation: isolate; overflow: hidden }
+.baya-herofield { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; will-change: transform, opacity }
+
+/* ---------- Nine mini visuals: 4:3 die boxes, each gets a canvas ---------- */
+.elementor .c-mini { position: relative; aspect-ratio: 4 / 3; border-radius: .875rem; background: #121318; border: 1px solid rgba(255,255,255,.12); overflow: hidden }
+.elementor .c-mini > .baya-mini { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none }
+
+/* ---------- Unified Fabric: sticky pin, index list, diagram ---------- */
+.elementor .c-sticky-pin { position: sticky; top: calc(var(--header-height, 4.5rem) + 1.5rem) }
+.elementor .c-index-item { position: relative; padding-left: 1.25rem; margin: 0; color: rgba(255,255,255,.6); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: color .4s var(--ease, cubic-bezier(.2,.7,.1,1)) }
+.elementor .c-index-item::before { content: ''; position: absolute; left: 0; top: .55em; width: .375rem; height: .375rem; background: #0086FF; opacity: 0; transform: scale(.5);
+  transition: opacity .4s var(--ease, cubic-bezier(.2,.7,.1,1)), transform .4s var(--ease, cubic-bezier(.2,.7,.1,1)) }
+.elementor .c-index-item:hover { color: rgba(255,255,255,.7) }
+.elementor .c-index-item.is-active { color: #fff }
+.elementor .c-index-item.is-active::before { opacity: 1; transform: none }
+.elementor .c-diagram { position: relative; aspect-ratio: 16 / 10; border-radius: .875rem; background: #121318; border: 1px solid rgba(255,255,255,.12); overflow: hidden }
+@media (max-width: 767px) { .elementor .c-diagram { aspect-ratio: 4 / 3 } }
+.elementor .c-diagram > .baya-diagram { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none }
+/* Label box (Manrope; mono is for technical marks only), top-left over the diagram (the active index item's text) */
+.elementor .c-diagram-label { position: absolute; z-index: 1; top: 1rem; left: 1rem; margin: 0; max-width: calc(100% - 2rem); padding: .5rem .75rem;
+  font-family: var(--f-body, Manrope, system-ui, sans-serif); font-weight: 700; font-size: .8125rem; line-height: 1.4; letter-spacing: .06em; text-transform: uppercase; /* Caption 13 (audit 2026-12-10; was 12/11) */
+  color: #fff; background: rgba(10,10,11,.8); border: 1px solid rgba(255,255,255,.15); border-radius: .25rem;
+  transition: opacity .25s var(--ease, cubic-bezier(.2,.7,.1,1)) }
+.elementor .c-diagram-label.is-swap { opacity: 0 }
+@media (max-width: 767px) { .elementor .c-diagram-label { top: .75rem; left: .75rem; max-width: calc(100% - 1.5rem); padding: .375rem .5rem; font-size: .8125rem } }
+@media (prefers-reduced-motion: reduce) { .elementor .c-index-item, .elementor .c-index-item::before, .elementor .c-diagram-label { transition-duration: 0s } }

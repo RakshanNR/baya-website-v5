@@ -1,0 +1,323 @@
+/* Baya Systems 4.0 theme · base layer.
+   Fonts, the token aliases (each reads an Elementor global variable first), the adaptive rem scale and element defaults.
+   Page design lives in Elementor (variables + b- classes); the motion layer has its own files. See docs/Design Tokens.md. */
+/* Baya Systems website 4.0, local build. Tokens and rules follow Master Visual Architecture v2.0 (resolved 2026-11-11):
+   canvas #0A0A0B, die #121318, one blue #0086FF, yellow highlight, teal quiet, orange warnings only; 12-col floorplan;
+   Tier 1 solid substrate hairlines with router nodes, Tier 2 dotted die capsules; radius 4 / 8 / 14; 0.5rem baseline.
+   Every block is a .c-* class so it ports to Elementor global classes one to one. */
+
+/* A3 (24 Nov): exactly the faces the type sheet allows: Poppins 400 / 500 / 600, Manrope 500 / 600 / 700, Plex Mono 400 / 500. */
+@font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url('../fonts/poppins-latin-400-normal.woff2') format('woff2') }
+@font-face { font-family: Poppins; font-weight: 500; font-display: swap; src: url('../fonts/poppins-latin-500-normal.woff2') format('woff2') }
+@font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url('../fonts/poppins-latin-600-normal.woff2') format('woff2') }
+@font-face { font-family: Manrope; font-weight: 500; font-display: swap; src: url('../fonts/manrope-latin-500-normal.woff2') format('woff2') }
+@font-face { font-family: Manrope; font-weight: 600; font-display: swap; src: url('../fonts/manrope-latin-600-normal.woff2') format('woff2') }
+@font-face { font-family: Manrope; font-weight: 700; font-display: swap; src: url('../fonts/manrope-latin-700-normal.woff2') format('woff2') }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-display: swap; src: url('../fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2') }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; font-display: swap; src: url('../fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2') }
+
+/* Size variables need Elementor Pro (free Elementor refuses to create them), so the theme defines them under the same
+   names until Pro is active; then they move to Site Settings → Variables (setup/tokens.json, type "size"). */
+:where(:root) { --radius-sm: 0.25rem; --radius-md: 0.5rem; --radius-lg: 0.875rem; --header-height: 4.5rem; --width-max: 90rem;
+  --type-body: 1.0625rem; --type-small: 0.9375rem; --type-eyebrow: 0.8125rem; --type-mono: 0.75rem }
+/* Size variables whose value changed after they were created: free Elementor can't edit them, so the new value wins here
+   (:root:root beats the kit's :root) until Pro is active. Then update them in Site Settings → Variables and delete this.
+   Scale: h1 > h2-xl > h2 > statement > h3 > h4 (the statement sat level with H2 and flattened the hierarchy). */
+:root:root { --type-statement: clamp(1.5rem, 2.6vw, 2.5rem) }
+/* A4 (24 Nov, Spacing Rules): the page frame. Gutter 16 / 32 / 40, cap 1840, text inset 20 / 32 / 48, card padding 16 / 24,
+   section padding 80 / 96 / 128 (always equal top and bottom), nav clearance 80 / 96. Breakpoints as Framer: 810 and 1200. */
+:root:root { --space-edge: 1rem; --width-max: 115rem; --space-inset: 1.25rem; --space-card: 1rem; --space-section: 5rem; --space-channel: 1.5rem;
+  --header-height: 5rem; --nav-clear: 5rem; --floor-cols: 2; --line-dark: rgba(255,255,255,.15); --line-light: rgba(10,10,11,.14);
+  --floor-dark: rgba(255,255,255,.15); --floor-light: rgba(10,10,11,.07); --mesh-dark: rgba(255,255,255,.08); --mesh-light: rgba(10,10,11,.07) }
+@media (min-width: 810px) { :root:root { --space-edge: 2rem; --space-inset: 2rem; --space-card: 1.5rem; --space-section: 6rem; --nav-clear: 6rem; --floor-cols: 4 } }
+@media (min-width: 1200px) { :root:root { --space-edge: 2.5rem; --space-inset: 3rem; --space-section: 8rem; --floor-cols: 6 } }
+
+:root {
+  /* Every token reads an Elementor global variable first (Site Settings → Variables), so a change there
+     flows through the whole design system. The value after the comma is the fallback. See docs/Design Tokens.md. */
+  --carbon: var(--color-canvas, #0A0A0B); --die: var(--color-die, #121318); --blue: var(--color-blue, #0086FF); --white: var(--color-white, #FFFFFF); --raised: var(--color-raised, #F4F4F4);
+  --yellow: var(--color-yellow, #FFCE00); --teal: var(--color-teal, #09DEAB); --orange: var(--color-orange, #EE5023);
+  --r-sm: var(--radius-sm, 0.25rem); --r-md: var(--radius-md, 0.5rem); --r-lg: var(--radius-lg, 0.875rem);
+  --edge: var(--space-edge, 2.5rem);           /* substrate edge */
+  --ch: var(--space-channel, clamp(1rem, 1.6vw, 1.5rem));        /* channel between dies */
+  --in: var(--space-inset, 3rem);         /* content sits this far inside the hairlines */
+  --max: var(--width-max, 115rem);
+  --pad: var(--space-section, 8rem);     /* section rhythm, multiples of 8 */
+  --ease: cubic-bezier(.16, 1, .3, 1); /* Framer's reveal ease (A13) */
+  --hdr: var(--header-height, 4.5rem);
+  --f-display: var(--font-display, Poppins), sans-serif; --f-body: var(--font-body, Manrope), system-ui, sans-serif; --f-mono: var(--font-mono, 'IBM Plex Mono'), ui-monospace, monospace;
+  color-scheme: dark;
+}
+.is-dark { --bg: var(--carbon); --fg: var(--white); --fg2: var(--text-dark-body, rgba(255,255,255,.74)); --fg3: var(--text-dark-muted, rgba(255,255,255,.56)); --line: var(--line-dark, rgba(255,255,255,.15)); --dot: var(--dot-dark, rgba(255,255,255,.22)); --cap: rgba(18,19,24,.6); --capb: var(--die) }
+.is-light { --bg: var(--white); --fg: var(--carbon); --fg2: var(--text-light-body, rgba(10,10,11,.74)); --fg3: rgba(10,10,11,.58); --line: var(--line-light, rgba(10,10,11,.14)); --dot: var(--line-light, rgba(10,10,11,.24)); --cap: var(--raised); --capb: var(--raised); color-scheme: light }
+
+*, *::before, *::after { box-sizing: border-box }
+/* Adaptive scale (2026-11-12, after lightmetrics.ai): every size is in rem, and on desktop the root follows the viewport,
+   so the whole composition grows from a laptop to a 4K monitor instead of sitting in a fixed column. 16px at 1440 wide. */
+html { font-size: 16px }
+/* A2 (24 Nov): the viewport-scaled root is gone; 1rem = 16px everywhere, the content caps at 1840 instead. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--hdr) + 3.5rem); -webkit-tap-highlight-color: transparent }
+body { margin: 0; background: var(--carbon); color: #fff; font: 500 1.0625rem/1.6 var(--f-body); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip; overflow-wrap: break-word }
+a, button, input, select, textarea, label { touch-action: manipulation }
+img, svg, canvas { display: block; max-width: 100% }
+a { color: inherit; text-decoration: none }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0 }
+ul, ol { list-style: none }
+button, input, select, textarea { font: inherit; color: inherit }
+/* focus ring: specific enough to beat Elementor's atomic link reset (outline: unset), audit 2026-12-10 */
+html body :is(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible { outline: 2px solid var(--blue); outline-offset: 0.1875rem }
+/* programmatic focus targets (skip link, in-page anchors) get focus without a ring around the whole block */
+:where(main, section, div)[tabindex="-1"]:focus { outline: none }
+html body .is-dark :is(a, button, summary, [tabindex]:not([tabindex="-1"])):focus-visible { outline-color: #fff }
+::selection { background: var(--blue); color: #fff }
+.c-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+.c-skip { position: fixed; left: 1rem; top: -4rem; z-index: 100; background: #fff; color: var(--carbon); padding: 0.75rem 1rem; border-radius: var(--r-sm); font-weight: 700; transition: transform .2s var(--ease) }
+.c-skip:focus { transform: translateY(5rem) }
+
+/* ---------- Elementor glue ---------- */
+/* small text never drops below 11px, whatever the scale */
+.elementor .b-mono, .elementor .b-mono-blue { font-size: max(11px, 0.75rem) }
+.elementor .b-eyebrow, .elementor .b-eyebrow-light { font-size: max(12px, 0.8125rem) }
+/* partner logos: one weight, white on carbon */
+.elementor .c-logo { filter: grayscale(1) brightness(0) invert(1); transition: opacity .25s var(--ease) }
+.elementor .c-logo:hover { opacity: 1 }
+/* text-wrap the Elementor style converter does not carry */
+.elementor .b-hero-title, .elementor .b-h1, .elementor .b-h2, .elementor .b-h2-light, .elementor .b-h2-xl { text-wrap: balance }
+.elementor .b-lede, .elementor .b-lede-light, .elementor .b-body, .elementor .b-statement { text-wrap: pretty }
+
+/* ---------- Site header and footer (Elementor templates "Site Header" and "Site Footer") ---------- */
+/* A6 (24 Nov): at the top an 80px transparent bar with a hairline; after 24px of scroll (baya-chrome.js .is-solid) it becomes
+   a glass capsule: 64 high, radius 14, rgba(18,19,24,.62) with a 20px blur, in 0.4s. Fix round 1 (26 Nov): the capsule's edges sit
+   on the content edges (40px gutters, 1840 cap), so it only shrinks slightly; it was 1296 wide, pulled inside the grid.
+   Audit 2026-12-10: fill .62 -> .84. Over white sections .62 read as a mid-grey slab and the .74 nav text fell to ~3.7:1
+   (AA needs 4.5); .84 keeps the blur and lifts it to ~7:1. Mirror in Framer BayaNav if accepted. */
+.elementor .c-header { left: 0; right: 0; margin-inline: auto; max-width: 100%; top: 0;
+  transition: max-width .4s var(--ease), height .4s var(--ease), top .4s var(--ease), border-radius .4s var(--ease), background-color .4s var(--ease), border-color .4s var(--ease), padding .4s var(--ease) }
+.elementor .c-header.is-solid { max-width: min(var(--max), calc(100% - 2 * var(--edge))); height: 4rem; top: 0.5rem; border-radius: 14px;
+  padding-inline: 1.25rem 0.75rem; background-color: rgba(18,19,24,.84); -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255,255,255,.1) }
+/* At rest (top of page) the header carries no line; the bordered island appears only once scrolled (is-solid) or with the menu open. */
+.elementor .c-header:not(.is-solid):not(.is-open), .elementor .c-header:not(.is-solid):not(.is-open)::before, .elementor .c-header:not(.is-solid):not(.is-open)::after { border-color: transparent !important; box-shadow: none !important }
+.elementor .c-header .b-logo img, .elementor .c-header img.b-logo { height: 2rem; width: auto }
+.admin-bar .elementor .c-header { top: 32px }
+.admin-bar .elementor .c-header.is-solid { top: calc(32px + 0.5rem) }
+@media (max-width: 782px) { .admin-bar .elementor .c-header { top: 46px } }
+/* link classes sit on the <p> that holds the <a>: stretch the link over the whole padded item so all of it is clickable */
+.elementor :is(.b-nav-link, .b-menu-title, .b-menu-link, .b-footer-link) { position: relative }
+.elementor :is(.b-nav-link, .b-menu-title, .b-menu-link, .b-footer-link) > a::after { content: ''; position: absolute; inset: 0 }
+/* drop-downs open on hover or keyboard focus, no script */
+.elementor .c-menu { opacity: 0; visibility: hidden; clip-path: inset(0 0 100% 0 round 14px); transition: clip-path .45s var(--ease), opacity .2s var(--ease), visibility 0s linear .45s }
+.elementor .c-nav-item:hover .c-menu, .elementor .c-nav-item:focus-within .c-menu { opacity: 1; visibility: visible; clip-path: inset(0 0 0 0 round 14px); transition-delay: 0s }
+/* desktop drop-down items: they arrive one after another as the panel fades in (30 ms apart, in each column); on hover a
+   blue data dot (a flat square) scales in at the left and the text steps right to make room, then both settle back */
+@media (min-width: 1025px) {
+  .elementor .c-menu :is(.b-menu-title, .b-menu-link) { opacity: 0; transform: translateY(0.375rem); transition: opacity .3s var(--ease), transform .4s var(--ease), color 150ms }
+  .elementor .c-nav-item:is(:hover, :focus-within) .c-menu :is(.b-menu-title, .b-menu-link) { opacity: 1; transform: none; filter: none; transition-delay: calc(var(--mi, 0) * 30ms + 60ms), calc(var(--mi, 0) * 30ms + 60ms), calc(var(--mi, 0) * 30ms + 60ms), 0s }
+  .elementor .b-menu-group > :nth-child(2) { --mi: 1 } .elementor .b-menu-group > :nth-child(3) { --mi: 2 } .elementor .b-menu-group > :nth-child(4) { --mi: 3 }
+  .elementor .b-menu-group > :nth-child(5) { --mi: 4 } .elementor .b-menu-group > :nth-child(6) { --mi: 5 } .elementor .b-menu-group > :nth-child(7) { --mi: 6 }
+  .elementor .b-menu-group > :nth-child(8) { --mi: 7 } .elementor .b-menu-group > :nth-child(n+9) { --mi: 8 }
+  .elementor .c-menu :is(.b-menu-title, .b-menu-link) > a { display: inline-block; transition: transform .2s var(--ease) }
+  .elementor .c-menu :is(.b-menu-title, .b-menu-link)::before { content: ''; position: absolute; left: 0; top: 50%; width: 0.3125rem; height: 0.3125rem; margin-top: -0.15625rem;
+    border-radius: 1px; background: var(--blue); opacity: 0; transform: scale(0); transition: opacity .15s var(--ease), transform .2s var(--ease) }
+  .elementor .c-menu :is(.b-menu-title, .b-menu-link):hover > a, .elementor .c-menu :is(.b-menu-title, .b-menu-link):focus-within > a { transform: translateX(0.875rem) }
+  .elementor .c-menu :is(.b-menu-title, .b-menu-link):hover::before, .elementor .c-menu :is(.b-menu-title, .b-menu-link):focus-within::before { opacity: 1; transform: none }
+}
+/* below 1025px the menu becomes a full-screen list behind the Menu button (.is-open) */
+@media (min-width: 783px) and (max-width: 1024px) { .admin-bar .elementor .c-header .c-nav { top: calc(var(--hdr) + 32px) } }
+@media (max-width: 1024px) {
+  .elementor .c-header .c-menu-toggle { display: inline-flex }
+  /* no backdrop-filter while open: it would trap the fixed menu inside the header bar */
+  .elementor .c-header.is-open { max-width: 100%; top: 0; border-radius: 0; background-color: var(--carbon); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: var(--line-dark, rgba(255,255,255,.15)) }
+  .elementor .c-header .c-nav { display: none; position: fixed; inset: var(--hdr) 0 0; flex-direction: column; align-items: stretch; gap: 0; margin: 0;
+    padding: 0.5rem max(var(--edge), env(safe-area-inset-right)) calc(2.5rem + env(safe-area-inset-bottom)) max(var(--edge), env(safe-area-inset-left));
+    background-color: var(--carbon); overflow-y: auto; overscroll-behavior: contain }
+  .elementor .c-header.is-open .c-nav { display: flex }
+  .elementor .c-header .c-nav > * { border-bottom: 1px solid var(--line-dark, rgba(255,255,255,.15)) }
+  @media (max-width: 782px) { .admin-bar .elementor .c-header .c-nav { top: calc(var(--hdr) + 46px) } }
+  .elementor .c-header .c-nav-item { flex-direction: column; align-items: stretch; gap: 0 }
+  .elementor .c-header .c-nav .b-nav-link { display: block; padding: 1.125rem 0; font: 600 1.25rem/1.2 var(--f-display); letter-spacing: -0.0075em; color: var(--white); background: none }
+  /* a one-group panel repeats the item's own name as its title: hide it in the list */
+  .elementor .c-header .c-menu:not(:has(.b-menu-group + .b-menu-group)) .b-menu-title { display: none }
+  .elementor .c-header .c-menu { width: auto; position: static; opacity: 1; visibility: visible; transform: none; clip-path: none; transition: none; padding: 0 0 1rem; border: 0; border-radius: 0; background: none; flex-direction: column; gap: 0.5rem }
+  .elementor .c-header .b-menu-group { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; min-width: 0 }
+  .elementor .c-header .b-menu-title { grid-column: 1 / -1 }
+  .elementor .c-header .b-menu-link { white-space: normal }
+  .baya-menu-open, .baya-menu-open body { overflow: hidden }
+}
+@media (prefers-reduced-motion: reduce) { .elementor .c-header, .elementor .c-menu, .elementor .c-menu :is(.b-menu-title, .b-menu-link), .elementor .c-menu :is(.b-menu-title, .b-menu-link) > a, .elementor .c-menu :is(.b-menu-title, .b-menu-link)::before { transition: none } }
+
+/* ---------- Home hero: Play video cursor, video player, logo marquee ---------- */
+.elementor .c-hero.has-cursor .c-stage { cursor: pointer }
+.elementor .c-hero .c-stage { transform-origin: 50% 40% }
+/* text-only label beside the pointer (round 2): mono, white with a difference blend so it reads on any frame */
+.baya-cursor { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; mix-blend-mode: difference }
+.baya-cursor span { display: block; margin: 0.875rem 0 0 1.125rem; white-space: nowrap; color: #FFFFFF;
+  font: 700 0.8125rem/1.4 var(--f-body); letter-spacing: .06em; text-transform: uppercase; /* Caption, not Mono: 'Play video' is a label (audit 2026-12-10) */
+  opacity: 0; transform: translateX(-0.375rem); transition: opacity .2s var(--ease), transform .3s var(--ease) }
+.baya-cursor.is-on span { opacity: 1; transform: none }
+.baya-player { width: min(92vw, 80rem); max-width: none; padding: 0; overflow: visible; border: 1px solid var(--line-dark, rgba(255,255,255,.15)); border-radius: var(--radius-lg); background: #000; color: var(--white) }
+.baya-player::backdrop { background: rgba(10,10,11,.9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px) }
+.baya-player video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: inherit; background: #000 }
+/* doubled class beats Hello Elementor's pink button defaults */
+.baya-player .baya-player__close, .baya-player .baya-player__close:is(:hover, :focus) { position: absolute; right: 0; bottom: calc(100% + 0.75rem); padding: 0.625rem 1rem; border: 1px solid var(--line-dark, rgba(255,255,255,.15)); border-radius: var(--radius-sm); background: rgba(18,19,24,.92); color: var(--white); font: 700 0.875rem/1 var(--f-body); cursor: pointer }
+.baya-player .baya-player__close:hover { background: var(--white); color: var(--carbon); border-color: var(--white) }
+.baya-player-open, .baya-player-open body { overflow: hidden }
+/* logos fade in and out at the ends; with reduced motion they stay still and wrap */
+.elementor .c-marquee { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent) }
+.baya-motion-reduced .elementor .c-marquee-track { flex-wrap: wrap; justify-content: center; width: auto; row-gap: 1.5rem }
+.elementor .b-trusted:hover .c-logo { opacity: 1 }
+/* partner strip field: #0086FF at the edges blending to carbon at the centre, shown as a band above and below the dark row.
+   One period is the strip's width; a 200 %-wide layer slides one period in 45 s (seamless, slow but visible). */
+.elementor .c-trusted-field { overflow: hidden }
+.elementor .c-trusted-field::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 200%;
+  background: linear-gradient(90deg, #0086FF 0%, #0A4E92 14%, #0A0A0B 50%, #0A4E92 86%, #0086FF 100%) 0 0 / 50% 100% repeat-x;
+  animation: baya-field-drift 45s linear infinite; will-change: transform }
+@keyframes baya-field-drift { to { transform: translateX(-50%) } }
+.baya-motion-reduced .elementor .c-trusted-field::before { animation: none }
+@media (prefers-reduced-motion: reduce) { .elementor .c-trusted-field::before { animation: none } }
+@media (prefers-reduced-motion: reduce) { .baya-cursor span { transition: none } }
+
+/* ---------- The floorplan (A5, 24 Nov 2026; Framer + Spacing Rules) ----------
+   6 / 4 / 2 column lines, drawn on every section at the same x, so they read as one layer from the top of the page to the
+   footer: .15 white on dark, .07 ink on light. Plain crossings (no routers; user decision 24 Nov). Each section keeps one
+   1px top hairline and sections touch. Anything with its own fill (cells, cards, media) covers the lines. */
+:root { --rail: 0px; --router: none; --router-light: none; --router-lit: none; --router-mask: none;
+  --floor-w: min(calc(100% - 2 * var(--edge)), var(--max)) }
+.elementor :is(.b-section, .b-section-light, .b-footer) { --fl: var(--floor-dark);
+  background-image: linear-gradient(to left, var(--fl) 0 1px, transparent 1px), repeating-linear-gradient(to right, var(--fl) 0 1px, transparent 1px calc(100% / var(--floor-cols)));
+  background-size: var(--floor-w) 100%; background-position: 50% 0; background-repeat: no-repeat }
+.elementor .b-section-light { --fl: var(--floor-light) }
+.elementor .c-grid::before, .elementor .c-grid::after { content: none }
+/* Content between the lines: the container insets text 48 / 32 / 20; hairline grids, mesh bands and line-to-line rows
+   bleed back out to the lines. */
+.elementor .b-container.c-flush { padding-inline: 0 }
+.elementor .b-container > :is(.c-bento, .c-head, .c-mesh, .c-chips, .c-btable, .c-list, .c-stepper, .b-grid-row, .b-grid-row-light, .c-logos, .c-faq) {
+  margin-inline: calc(-1 * var(--in)); width: auto; align-self: stretch; max-width: none }
+.elementor .b-container.c-flush > :is(.c-mesh, .c-chips) { margin-inline: 0 }
+/* MeshFill band (B7): a plain 16px hairline grid, 96px (or 48px) high, line to line; it scrolls with its section. */
+.elementor .c-mesh { display: block; height: 6rem; flex: none; padding: 0; --m: var(--mesh-dark);
+  background-image: linear-gradient(to right, var(--m) 1px, transparent 1px), linear-gradient(to bottom, var(--m) 1px, transparent 1px);
+  background-size: 1rem 1rem; background-position: 0 0; border-inline: 1px solid var(--line-dark) }
+.elementor .c-mesh.c-mesh-48 { height: 3rem }
+.elementor .b-section-light .c-mesh { --m: var(--mesh-light); border-inline-color: var(--line-light) }
+.elementor .c-framed { padding-block: 0 }
+/* Section eyebrow (A10): the 6px #0086FF data dot, radius 1, 12px to the text; the text is white / ink, never a counter. */
+.elementor :is(.b-tag, .b-tag-light, .b-eyebrow, .b-eyebrow-light)::before { content: ''; display: inline-block; flex: none; width: 6px; height: 6px;
+  border-radius: 1px; background: #0086FF; margin-right: 12px; vertical-align: 0.14em }
+/* Tier 2 capsules and every lifted cell (A9): the hover is a 4px lift and one fill step, never a shadow. */
+.elementor .c-lift { transition: transform .4s var(--ease), background-color .4s var(--ease) }
+@media (hover: hover) { .elementor .c-lift:hover { transform: translateY(-4px) } }
+.elementor :is(.b-capsule):hover { background-color: rgba(28,30,37,.72) }
+.elementor :is(.b-capsule-light):hover { background-color: #EDEEF1 }
+
+/* band field (Close): carbon at top left, white at bottom right, brighter = direction of travel */
+.elementor .c-band-field { background: linear-gradient(180deg, #0A0A0B 0%, #0086FF 50%, #FFFFFF 100%) 0.000% 0.000% / calc(100% / 8 + 1px) 260% no-repeat, linear-gradient(180deg, #0A0A0B 0%, #0086FF 50%, #FFFFFF 100%) 14.286% 14.286% / calc(100% / 8 + 1px) 260% no-repeat, linear-gradient(180deg, #0A0A0B 0%, #0086FF 50%, #FFFFFF 100%) 28.571% 28.571% / calc(100% / 8 + 1px) 260% no-repeat, linear-gradient(180deg, #0A0A0B 0%, #0086FF 50%, #FFFFFF 100%) 42.857% 42.857% / calc(100% / 8 + 1px) 260% no-repeat, linear-gradient(180deg, #0A0A0B 0%, #0086FF 50%, #FFFFFF 100%) 57.143% 57.143% / calc(100% / 8 + 1px) 260% no-repeat, linear-gradient(180deg, #0A0A0B 0%, #0086FF 50%, #FFFFFF 100%) 71.429% 71.429% / calc(100% / 8 + 1px) 260% no-repeat, linear-gradient(180deg, #0A0A0B 0%, #0086FF 50%, #FFFFFF 100%) 85.714% 85.714% / calc(100% / 8 + 1px) 260% no-repeat, linear-gradient(180deg, #0A0A0B 0%, #0086FF 50%, #FFFFFF 100%) 100.000% 100.000% / calc(100% / 8 + 1px) 260% no-repeat; background-color: #0A0A0B }
+
+/* Latest cards: the whole card is the link; the image eases in on hover */
+.elementor .c-news-card .b-media-img { transition: transform .7s var(--ease) }
+.elementor .c-news-card:hover .b-media-img { transform: scale(1.045) }
+.elementor .c-news-card:hover :is(h3) { color: var(--blue) }
+.elementor .c-news-card :is(h3) { transition: color .2s var(--ease) }
+
+.elementor .c-lattice canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+/* challenges box: a carbon scrim on the list side keeps the type in the dark over the moving dots */
+.elementor .c-chal-box::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(18,19,24,.94) 0%, rgba(18,19,24,.8) 38%, rgba(18,19,24,0) 62%) }
+@media (max-width: 767px) { .elementor .c-chal-box::before { background: rgba(18,19,24,.72) } }
+
+
+/* ---------- The story (v0.2): two-tone headings, story stages, stacked cards ---------- */
+/* two-tone heading: the second line (a span) narrates in grey */
+.elementor .c-duo span { color: rgba(255,255,255,.42) }
+.elementor .b-section-light .c-duo span, .elementor .b-h2-light.c-duo span { color: rgba(10,10,11,.55) }
+/* story stage: every line shares the centre; baya-motion.js shows them one at a time */
+.elementor .c-story { display: block }
+.elementor .c-story-line { width: min(100% - 2 * var(--edge), 22ch) } /* centred by GSAP (xPercent/yPercent -50); a CSS translate here doubled it on phones */
+/* without the motion layer (reduced motion or no script) the lines simply stack and read top to bottom */
+html:not(.baya-motion) .elementor .c-story { display: flex; flex-direction: column; align-items: center; gap: 2rem; height: auto; padding: var(--pad) 0 }
+html:not(.baya-motion) .elementor .c-story-line { position: static; transform: none; width: auto }
+/* stacked cards stick below the header, each a little lower than the last so the edges show */
+.elementor .c-stack-card { top: calc(var(--hdr) + 1.5rem) }
+.elementor .c-stack-card:nth-child(2) { top: calc(var(--hdr) + 2.5rem) }
+.elementor .c-stack-card:nth-child(3) { top: calc(var(--hdr) + 3.5rem) }
+@media (max-width: 767px) { .elementor .c-stack-card { position: relative; top: auto } }
+
+/* ---------- Footer form (WS Form, in the [baya_footer_form] slot) on the brand: WS Form's own style variables, set to Baya's ---------- */
+.baya-form .wsf-form {
+  --wsf-form-font-family: var(--f-body); --wsf-form-font-size: 1rem; --wsf-form-font-size-small: .8125rem;
+  --wsf-form-color-base: #FFFFFF; --wsf-form-color-base-contrast: #0A0A0B;
+  --wsf-form-color-primary: #0086FF; --wsf-form-color-accent: #0086FF; --wsf-form-color-danger: #FF8A6B;
+  --wsf-form-color-neutral: rgba(255,255,255,.56); --wsf-form-color-neutral-light-40: rgba(255,255,255,.3);
+  --wsf-form-color-neutral-light-60: rgba(255,255,255,.18); --wsf-form-color-neutral-light-80: rgba(255,255,255,.1);
+  --wsf-field-color-background: #121318; --wsf-field-border-radius: var(--radius-sm); --wsf-field-border-width: 1px;
+  --wsf-field-padding-vertical: .8125rem; --wsf-field-padding-horizontal: 1rem;
+  --wsf-field-button-primary-color: #FFFFFF; --wsf-form-grid-gap: 1rem;
+  margin: 0 }
+.baya-form .wsf-form :is(input, textarea):focus { border-color: #0086FF }
+.baya-form .wsf-form textarea { min-height: 7.5rem }
+.baya-form .wsf-form :is(button[type=submit], .wsf-button) { font-weight: 700; transition: background-color .25s var(--ease), color .25s var(--ease) }
+.baya-form .wsf-form :is(button[type=submit], .wsf-button):hover { background-color: #FFFFFF; border-color: #FFFFFF; color: #0A0A0B }
+
+/* ---------- 3D and flow backgrounds (baya-motion.js) ---------- */
+.elementor .c-story { isolation: isolate }
+.baya-seq, .baya-flowfield { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none }
+/* the film sits behind the story lines: dimmed at the centre, darker at the edges, so every line stays readable */
+.elementor .c-seq-rack::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(10,10,11,.62), rgba(10,10,11,.86) 70%, #0A0A0B 100%) }
+/* the light 3D still behind the Tenstorrent lead-in, washed so the dark lines read */
+.elementor .b-section-light .c-story::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(244,244,244,.86), rgba(244,244,244,.55) 70%, rgba(244,244,244,.25) 100%) }
+.elementor .c-story-bg { will-change: transform }
+
+/* ---------- Internal pages ---------- */
+/* floorplan dies: light up when the grid arrives (baya-motion.js) and on hover */
+.elementor .c-die { transition: background-color .6s var(--ease) }
+.elementor .c-die.is-lit, .elementor .c-die:hover { background-color: rgba(0,134,255,.07) }
+/* challenge → benefit rows: before a row resolves, its benefit waits in grey; then the challenge steps back */
+.baya-motion .elementor .c-resolve .c-now { opacity: .28 }
+.baya-motion .elementor .c-resolve.is-resolved .c-now { opacity: 1; color: var(--blue) }
+.baya-motion .elementor .c-resolve.is-resolved .c-was { opacity: .5; text-decoration: line-through; text-decoration-color: rgba(10,10,11,.28) }
+
+/* chapters (nine properties): the three cards step down left to right, like a staircase of dies; stacked on phones */
+/* inner-page hero: the copy sits above the live field canvas */
+.elementor .c-pagehero > .b-container { position: relative; z-index: 1 }
+
+/* footer newsletter: one compact row (email + Subscribe); the consent line's link reads as a link */
+.b-footer .baya-form .wsf-form { --wsf-field-padding-vertical: .625rem; --wsf-field-padding-horizontal: .875rem; --wsf-form-grid-gap: .5rem }
+.b-footer .baya-form .wsf-form :is(button[type=submit], .wsf-button) { padding-inline: 1rem; white-space: nowrap }
+.elementor .b-footer p.b-mono a { color: inherit; text-decoration: underline; text-underline-offset: 2px }
+
+/* ---------- Band lanes (.c-lanes, baya-bands.js): the canvas fills its host ---------- */
+.elementor .c-lanes canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+.elementor .c-lanes-hero .c-duo span { color: rgba(255,255,255,.5) }
+
+/* ---------- Highlight background (.c-highlight): Brand Assets/Backgrounds "Highlight section background", the band
+   field as one image (carbon → #0086FF → white, bright ends top-right and bottom-left). Type sits on its dark diagonal.
+   Home careers section and the blog post's closing card. ---------- */
+.elementor .c-highlight { background: #0A0A0B url('/wp-content/uploads/2026/11/highlight-section-background.jpg') center / cover no-repeat }
+
+/* ---------- Footer (A7, 24 Nov 2026; Framer): MeshFill band, then a 6 / 4 / 2-column grid line to line, then the legal row ---------- */
+.elementor .b-footer .c-mesh { border-inline: 1px solid var(--line-dark) }
+.elementor .c-footer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; padding: 0; background: var(--line-dark); border: 1px solid var(--line-dark); border-bottom: 0 }
+.elementor .c-footer-cell { display: flex; flex-direction: column; gap: 0.75rem; padding: 2.5rem var(--in); background: var(--carbon); min-width: 0; width: auto }
+.elementor .c-footer-brand { grid-column: 1 / -1; gap: 1.5rem }
+.elementor .c-footer-news { display: flex; flex-direction: column; gap: 0.75rem; padding: 0; max-width: 22rem; margin-top: auto }
+.elementor .c-footer-social { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding-block: 1.5rem }
+.elementor .c-footer-social .c-icon-link { border: 1px dotted rgba(255,255,255,.22); border-radius: 4px; padding: 0.625rem; background: rgba(18,19,24,.6); min-width: 2.75rem; min-height: 2.75rem; justify-content: center; align-items: center }
+/* tap targets >= 44px (audit 2026-12-10): header logo link, background-video play/pause (Elementor default colour was #CC3366) */
+.elementor .c-header a.e-image-link-base { display: inline-flex; align-items: center; min-height: 2.75rem }
+.elementor :is(.e-background-video__play, .e-background-video__pause) { color: inherit; min-height: 2.75rem; min-width: 2.75rem; display: inline-flex; align-items: center; justify-content: center }
+.elementor .b-footer .b-footer-legal { border: 1px solid var(--line-dark); border-top-width: 1px; margin: 0 }
+.elementor .b-footer .b-footer-legal :is(p, .b-footer-link) { font-size: 0.875rem }
+@media (min-width: 810px) { .elementor .c-footer-grid { grid-template-columns: repeat(4, 1fr) } }
+@media (min-width: 1200px) { .elementor .c-footer-grid { grid-template-columns: repeat(6, 1fr) }
+  .elementor .c-footer-brand { grid-column: 1 / 3; grid-row: 1 / 3 } .elementor .c-footer-social { grid-column: 3 / 7 } }
+/* phones: the capsule holds the logo and Menu only; Contact sits in the menu sheet's links and the page CTAs */
+@media (max-width: 599.98px) { .elementor .c-header > .b-btn:not(.c-menu-toggle) { display: none } .elementor .c-header > .c-menu-toggle { margin-left: auto } }
+/* tablet (600–1024): with the nav behind Menu, the CTA and Menu sit together at the right of the capsule (audit 2026-12-14:
+   at 810 they floated mid-bar, leaving the right half empty) */
+@media (min-width: 600px) and (max-width: 1024px) { .elementor .c-header > .b-btn:not(.c-menu-toggle) { margin-left: auto } .elementor .c-header > .c-menu-toggle { margin-left: 0.75rem } }
+/* skip link: 44px tap target (audit 2026-12-14) */
+.c-skip { min-height: 2.75rem; display: inline-flex; align-items: center }
+
+/* Audit fix 2 (16 Dec): MeshFill tiles rescale to a whole number across the cell, so no 5px sliver is left on the right on phones */
+.elementor .c-mesh { background-repeat: round }

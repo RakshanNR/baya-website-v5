@@ -1,0 +1,386 @@
+/* Editorial pages: the Theme Builder singles (blog post 1243, press release, In the News, event) and listings (Blog 2303,
+   Newsroom, Press Releases, In the News, Events), built by setup/build-post-template.py, plus the markup their slots render
+   (inc/posts.php, inc/editorial.php). Paper page, Visual Identity v2.1: carbon type, 14% hairlines, one blue (#0086FF only),
+   plain crossings (no routers, decision 24 Nov). Spacing: the website scale only (4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64 ·
+   96 · 128). Text sits 48 / 32 / 20 inside the hairlines (--in); grids and hairlines run line to line.
+   Editorial round 2 (2026-12-14): light rails (no boxes, chips or label icons), reading time in the header meta, the newsletter
+   as one band after the article, cards with "Read more" and the whole card as the link, listings named plainly. */
+
+.baya-post { --ink: #0A0A0B; --ink2: rgba(10,10,11,.76); --ink3: rgba(10,10,11,.6); --rule: var(--line-light, rgba(10,10,11,.14)); --dots: rgba(10,10,11,.24); --lb: var(--blue);
+  --measure: 640px; --hero-max: 1296px; --wide: 976px; --cin: var(--space-24); --rin: var(--in);
+  --s4: 0.25rem; --s8: 0.5rem; --s12: 0.75rem; --s16: 1rem }
+@media (min-width: 1440px) { .baya-post { --measure: 680px } }
+
+/* ---------- the frame: drawn by baya-post.js from measured positions (outer lines, a line under each band, the reading
+   column's two lines in the body band from 1200px); plain crossings ---------- */
+.elementor .c-post-frame, .elementor .b-container.c-post-frame { position: relative; padding-inline: 0 }
+.elementor .c-post-band { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding: 0; gap: 0 }
+.c-post-fp { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: visible }
+.elementor .c-post-band > * { position: relative; z-index: 1 }
+.elementor .c-post-slot { margin: 0 }
+.elementor :is(.c-post-frame, .c-blog-frame) a:focus-visible, .elementor :is(.c-post-frame, .c-blog-frame) button:focus-visible, .elementor .c-post-fold summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: var(--r-sm) }
+
+/* ---------- header, above the image: centred, 976 wide at most ---------- */
+.elementor .c-post-band-head .c-post-main { grid-column: 1 / -1; width: 100%; max-width: calc(var(--wide) + 2 * var(--in)); margin-inline: auto; padding: var(--space-48) var(--in) var(--space-64); align-items: center; text-align: center }
+.elementor .c-post-crumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s4) var(--s8); margin: 0 0 var(--space-48); padding: 0; list-style: none; font: 500 calc(var(--fs-label))/1.4 var(--f-body); color: var(--ink3) }
+.elementor .c-post-crumbs li + li::before { content: '/'; margin-right: var(--s8); color: var(--dots) }
+.elementor .c-post-crumbs a { color: var(--ink3); transition: color .2s var(--ease) }
+.elementor .c-post-crumbs a:hover { color: var(--ink) }
+.elementor .c-post-crumbs [aria-current] { color: var(--ink); max-width: 36ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+/* eyebrow: 6px blue data dot, kind (Manrope caption caps), date and reading time (Plex Mono meta) */
+.elementor :is(.c-post-eyebrow-line, .c-post-card-meta) { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s8); color: var(--ink3) }
+.elementor .c-post-eyebrow-line::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 1px; background: var(--blue); margin-right: var(--s4) }
+.elementor .c-post-cat { font: 700 calc(var(--fs-eyebrow))/var(--lh-eyebrow) var(--f-body); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--ink) }
+.elementor .c-post-sep { color: var(--dots) }
+.elementor .c-post-date { font: 400 calc(var(--fs-meta))/var(--lh-meta) var(--f-mono); letter-spacing: var(--ls-meta); text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--ink3) }
+.elementor .c-post-eyebrow { margin-bottom: var(--space-24) }
+.elementor .c-post-title { color: var(--ink); font-size: calc(var(--fs-h1)); line-height: var(--lh-h1); letter-spacing: var(--ls-h1); max-width: 20ch; margin: 0 auto; text-wrap: balance }
+.elementor .c-post-subtitle { margin: var(--space-24) auto 0; color: var(--ink2); max-width: 60ch; text-wrap: pretty }
+.elementor .c-post-byline { display: inline-flex; align-items: center; gap: var(--s16); margin-top: var(--space-32); text-align: left }
+.elementor .c-post-avatar { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--r-md); background: var(--ink); color: #fff; font: 600 calc(var(--fs-label))/1 var(--f-display); letter-spacing: -.02em }
+.elementor .c-post-who { display: flex; flex-direction: column; gap: var(--s4) }
+.elementor .c-post-name { font: 600 calc(var(--fs-label))/1.3 var(--f-body); color: var(--ink) }
+.elementor .c-post-role { font: 500 calc(var(--fs-label))/1.3 var(--f-body); color: var(--ink3) }
+.elementor .c-post-outlet { margin-top: var(--space-32) }
+
+/* ---------- hero: contained, 1296 at most; one 16:9 master, 21:9 crop from 1024px ---------- */
+.elementor .c-post-hero-slot { grid-column: 1 / -1; width: 100%; max-width: calc(var(--hero-max) + 2 * var(--in)); margin: 0 auto; padding: var(--in) }
+.elementor .c-post-hero { display: block; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: var(--ink) }
+.elementor .c-post-hero img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50% }
+@media (min-width: 1024px) { .elementor .c-post-hero { aspect-ratio: 21 / 9 } }
+/* a 21:9 master that carries logos or text (attachment meta _baya_hero_uncropped) is shown whole at every width */
+.elementor .c-post-hero.c-post-hero--wide { aspect-ratio: 21 / 9 }
+.elementor .c-post-hero.c-post-hero--wide img { object-fit: contain }
+.elementor :is(.c-post-hero-cap, .c-prose figcaption) { margin-top: var(--s12); font: 700 calc(var(--fs-caption))/var(--lh-caption) var(--f-body); letter-spacing: var(--ls-caption); text-transform: uppercase; color: var(--ink3) }
+
+/* ---------- buttons (slot markup cannot use Elementor's b- classes): primary #0086FF, quiet outline on paper ---------- */
+.elementor :is(.c-btn, .c-btn-quiet) { display: inline-flex; align-items: center; justify-content: center; gap: var(--s8); box-sizing: border-box; min-height: 2.75rem; padding: var(--s12) 1.25rem; border-radius: var(--r-sm); border: 1px solid; font: 600 calc(var(--fs-nav))/1.2 var(--f-body); white-space: nowrap; cursor: pointer; text-decoration: none; transition: background-color .3s, color .3s, border-color .3s }
+.elementor .c-btn { background: var(--blue); border-color: var(--blue); color: #fff }
+.elementor .c-btn:hover { background: var(--ink); border-color: var(--ink); color: #fff }
+.elementor .c-btn-quiet { background: #fff; border-color: var(--dots); color: var(--ink) }
+.elementor .c-btn-quiet:hover { border-color: var(--ink) }
+
+/* ---------- body: one column; contents · article · tools from 1200px ---------- */
+.elementor .c-post-article { width: 100%; max-width: calc(var(--measure) + 2 * var(--rin)); margin-inline: auto; padding: var(--space-64) var(--rin) var(--space-96); min-width: 0 }
+.elementor .c-post-rail, .elementor .c-post-aside { padding: var(--space-64) var(--cin) var(--space-48); transition: opacity .3s var(--ease), visibility .3s }
+.elementor :is(.c-post-rail, .c-post-aside).is-aside { opacity: 0; visibility: hidden }
+@media (min-width: 1200px) {
+  .elementor .c-post-band-body { grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--measure) + 2 * var(--rin))) minmax(0, 1fr) }
+  .elementor .c-post-rail, .elementor .c-post-aside { align-self: start; position: sticky; top: calc(var(--hdr) + var(--space-32)); padding-inline: var(--space-40) var(--space-24) }
+  .elementor .c-post-aside { padding-inline: var(--space-24) var(--space-40) }
+  .elementor .c-post-article { grid-column: 2; max-width: none }
+  .elementor .c-post-fold { display: none }
+}
+
+/* the rails: quiet labels, no icons, no boxes */
+.elementor .c-rail-label { margin: 0 0 var(--s12); font: 700 calc(var(--fs-caption))/var(--lh-caption) var(--f-body); letter-spacing: var(--ls-caption); text-transform: uppercase; color: var(--ink3) }
+/* contents: small muted type; the section being read turns ink, with a 1px tick in its margin */
+.elementor .c-post-toc { margin: 0; padding: 0; list-style: none }
+.elementor .c-post-toc a { position: relative; display: block; padding: var(--s8) 0; font: 500 calc(var(--fs-label))/1.4 var(--f-body); color: var(--ink3); text-wrap: pretty; transition: color .2s var(--ease) }
+.elementor .c-post-toc a::before { content: ''; position: absolute; left: calc(-1 * var(--s16)); top: var(--s12); bottom: var(--s12); width: 1px; background: var(--ink); opacity: 0; transition: opacity .2s var(--ease) }
+.elementor .c-post-toc a:hover { color: var(--ink) }
+.elementor .c-post-toc a.is-active { color: var(--ink) }
+.elementor .c-post-toc a.is-active::before { opacity: 1 }
+/* share: 18px marks, 40px hit areas, nothing drawn around them; the icons sit optically on the label's left edge */
+.elementor .c-share-list { display: flex; gap: 0; margin: 0 0 0 -0.6875rem; padding: 0; list-style: none }
+.elementor .c-share { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--ink3); cursor: pointer; transition: color .2s var(--ease) }
+.elementor .c-share:hover { color: var(--ink) }
+.elementor .c-share svg { grid-area: 1 / 1 }
+.elementor .c-post-copy svg + svg { opacity: 0 }
+.elementor .c-post-copy.is-copied { color: var(--ink) }
+.elementor .c-post-copy.is-copied svg:first-child { opacity: 0 }
+.elementor .c-post-copy.is-copied svg + svg { opacity: 1 }
+/* summarize: one quiet line */
+.elementor .c-post-ai { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s4) var(--s12); margin: var(--space-24) 0 0; font: 500 calc(var(--fs-label))/1.6 var(--f-body); color: var(--ink3) }
+.elementor .c-post-ai .c-post-sep { display: none }
+@media (min-width: 1200px) { .elementor .c-post-ai-lead { flex-basis: 100% } }
+.elementor .c-post-ai a { color: var(--ink2); text-decoration: underline; text-decoration-color: var(--dots); text-underline-offset: .25em; transition: color .2s var(--ease), text-decoration-color .2s var(--ease) }
+.elementor .c-post-ai a:hover { color: var(--ink); text-decoration-color: var(--ink) }
+/* subscribe: one quiet row, mail icon on the label's left edge, 40px hit area, blue focus ring (global) */
+.elementor .c-post-sub { margin: var(--space-16, 1rem) 0 0 }
+.elementor .c-sub { display: inline-flex; align-items: center; gap: var(--s8); min-height: 2.75rem; margin-left: -0.6875rem; padding: 0 var(--s12) 0 0.6875rem; border-radius: var(--r-sm); color: var(--ink3); transition: color .2s var(--ease) }
+.elementor .c-sub:hover { color: var(--ink) }
+.elementor .c-sub svg { flex: none }
+.elementor .c-sub-text { display: grid; gap: 1px }
+.elementor .c-sub-label { font: 700 calc(var(--fs-caption))/var(--lh-caption) var(--f-body); letter-spacing: var(--ls-caption); text-transform: uppercase }
+.elementor .c-sub-note { display: none; font: 500 calc(var(--fs-label))/1.4 var(--f-body); color: var(--ink3); letter-spacing: 0; text-transform: none }
+@media (min-width: 1200px) { .elementor .c-sub-note { display: block } }
+/* the newsletter band is a scroll target: clear the fixed header */
+.elementor .c-post-band-news { scroll-margin-top: calc(var(--hdr, 4.5rem) + var(--space-24)) }
+
+/* "Link copied": a small toast, bottom centre */
+.c-toast { position: fixed; left: 50%; bottom: var(--space-24); z-index: 100; transform: translate(-50%, var(--s8)); padding: var(--s12) var(--s16); border-radius: var(--r-sm); background: #0A0A0B; color: #fff; font: 600 0.875rem/1.2 var(--f-body); opacity: 0; pointer-events: none; transition: opacity .2s var(--ease), transform .3s var(--ease) }
+.c-toast.is-on { opacity: 1; transform: translate(-50%, 0) }
+
+/* ---------- below 1200px the rails fold: Contents becomes a disclosure above the article; Share and Summarize one row under it ---------- */
+@media (max-width: 1199px) {
+  .elementor .c-post-rail { display: none }
+  .elementor .c-post-article { order: 1; padding-bottom: var(--space-48) }
+  .elementor .c-post-aside { order: 2; width: 100%; max-width: calc(var(--measure) + 2 * var(--rin)); margin-inline: auto; padding: var(--space-24) var(--rin) var(--space-48) }
+  .elementor .c-post-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s8) var(--space-24); padding-top: var(--space-24); border-top: 1px solid var(--rule) }
+  .elementor .c-post-share { display: flex; align-items: center; gap: var(--s8) }
+  .elementor .c-post-share .c-rail-label { margin: 0 var(--s4) 0 0 }
+  .elementor .c-share-list { margin: 0 }
+  .elementor .c-post-ai { margin: 0 }
+  .elementor .c-post-sub { margin: 0 }
+  .elementor .c-sub { margin-left: 0; padding-left: 0 }
+  .elementor .c-post-fold { margin: 0 0 var(--space-48); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule) }
+  .elementor .c-fold-sum { display: flex; align-items: center; gap: var(--s12); min-height: 3rem; cursor: pointer; list-style: none; font: 700 calc(var(--fs-caption))/var(--lh-caption) var(--f-body); letter-spacing: var(--ls-caption); text-transform: uppercase; color: var(--ink) }
+  .elementor .c-fold-sum::-webkit-details-marker { display: none }
+  .elementor .c-fold-sum::after { content: ''; width: 7px; height: 7px; margin-left: auto; margin-right: var(--s4); border-right: 1.5px solid var(--ink3); border-bottom: 1.5px solid var(--ink3); transform: translateY(-2px) rotate(45deg); transition: transform .2s var(--ease) }
+  .elementor .c-post-fold[open] .c-fold-sum::after { transform: translateY(2px) rotate(-135deg) }
+  .elementor .c-fold-n { font: 400 calc(var(--fs-meta))/1 var(--f-mono); color: var(--ink3) }
+  .elementor .c-post-fold .c-post-toc { padding: 0 0 var(--s16) }
+  .elementor .c-post-fold .c-post-toc a::before { display: none }
+  .elementor .c-post-cards { grid-template-columns: repeat(3, minmax(16rem, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain }
+  .elementor .c-post-cards .c-post-card { scroll-snap-align: start }
+}
+
+/* ---------- newsletter: one calm band after the article (line to line, text inset) ---------- */
+.elementor .c-post-band-news { grid-template-columns: minmax(0, 1fr); gap: var(--space-24); padding: var(--space-64) var(--in) }
+.elementor .c-news-eyebrow { display: flex; align-items: center; gap: var(--s12); margin: 0 0 var(--space-24); font: 700 calc(var(--fs-eyebrow))/var(--lh-eyebrow) var(--f-body); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--ink) }
+.elementor .c-news-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 1px; background: var(--blue) }
+.elementor .c-post-news-title { margin: 0; font: 600 calc(var(--fs-h3))/var(--lh-h3) var(--f-display); letter-spacing: var(--ls-h3); color: var(--ink) }
+.elementor .c-post-news-title span { color: rgba(10,10,11,.42) }
+.elementor .c-post-news-line { margin: var(--s12) 0 0; font: 500 calc(var(--fs-body))/var(--lh-body) var(--f-body); color: var(--ink2) }
+.elementor .c-post-news-consent { margin: var(--s12) 0 0; font: 500 calc(var(--fs-label))/1.5 var(--f-body); color: var(--ink3) }
+.elementor .c-post-news-consent a { color: var(--ink2); text-decoration: underline; text-underline-offset: .2em }
+@media (min-width: 810px) { .elementor .c-post-band-news { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-48); align-items: end } }
+@media (min-width: 1200px) { .elementor .c-post-band-news { padding-block: var(--space-96) } }
+/* the form in paper colours; email and Subscribe on one row from 810px; Subscribe is the one blue */
+.c-post-band-news .baya-form .wsf-form {
+  --wsf-form-color-base: #0A0A0B; --wsf-form-color-base-contrast: #FFFFFF; --wsf-form-color-neutral: rgba(10,10,11,.56);
+  --wsf-form-color-neutral-light-40: rgba(10,10,11,.3); --wsf-form-color-neutral-light-60: rgba(10,10,11,.18); --wsf-form-color-neutral-light-80: rgba(10,10,11,.1);
+  --wsf-form-color-primary: #0086FF; --wsf-field-color-background: #FFFFFF; --wsf-field-border-color: rgba(10,10,11,.24); --wsf-field-border-color-hover: rgba(10,10,11,.5);
+  --wsf-form-grid-gap: .5rem; --wsf-field-padding-vertical: .6875rem; --wsf-field-padding-horizontal: .875rem }
+.c-post-band-news .baya-form .wsf-form :is(button[type=submit], .wsf-button, .wsf-button-primary) { background-color: #0086FF !important; border-color: #0086FF !important; color: #fff !important; min-height: 2.75rem; font: 600 0.9375rem/1.2 var(--f-body) }
+.c-post-band-news .baya-form .wsf-form :is(button[type=submit], .wsf-button, .wsf-button-primary):hover { background-color: #0A0A0B !important; border-color: #0A0A0B !important }
+.c-post-band-news .baya-form .wsf-form :is(button[type=submit], .wsf-button):focus-visible { outline: 2px solid #0086FF; outline-offset: 2px }
+
+/* ---------- the article ---------- */
+.elementor .c-prose { color: var(--ink2); font: 500 calc(var(--fs-body))/var(--lh-body) var(--f-body); text-wrap: pretty }
+.elementor .c-prose > * + * { margin-top: var(--space-24) }
+.elementor .c-prose h2 { color: var(--ink); font: 600 calc(var(--fs-h3))/var(--lh-h3) var(--f-display); letter-spacing: var(--ls-h3); margin-top: var(--space-64); scroll-margin-top: calc(var(--hdr) + var(--space-32)); text-wrap: balance }
+.elementor .c-prose > h2:first-child { margin-top: 0 }
+.elementor .c-prose h2 + p { margin-top: var(--s12) }
+.elementor .c-prose strong { color: var(--ink); font-weight: 700 }
+.elementor .c-prose a { color: var(--lb); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; transition: color .2s var(--ease) }
+.elementor .c-prose a:hover { color: var(--ink) }
+.elementor .c-prose figure { margin: var(--space-48) 0 }
+.elementor .c-prose figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: var(--r-md); background: var(--raised) }
+.elementor .c-prose figure.alignwide { --w: min(var(--wide), calc(100vw - 2 * var(--edge) - 2 * var(--in))); width: var(--w); max-width: none; margin-inline: calc((100% - var(--w)) / 2); position: relative; z-index: 2 }
+.elementor .c-prose figure.c-press-hero { margin-top: 0 }
+.elementor .c-prose figure.c-press-hero .c-post-hero img { height: 100%; aspect-ratio: auto; border-radius: 0; background: none }
+.elementor .c-prose figure.alignwide figcaption { max-width: var(--measure); margin-inline: auto }
+.elementor .c-prose figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s4) var(--s16); padding-top: var(--s12); border-top: 1px solid var(--rule) }
+.elementor .c-prose figcaption br { display: none }
+.elementor .c-prose figcaption em { font-style: normal }
+/* the company boilerplate closes the article in its own capsule */
+.elementor .c-prose .c-post-about { margin-top: var(--space-64); padding: var(--space-32); border: 1px dotted var(--dots); border-radius: var(--r-md); background: var(--raised) }
+.elementor .c-prose .c-post-about h2 { margin-top: 0; font-size: calc(var(--fs-h4)) }
+.elementor .c-prose .c-post-about p { margin-top: var(--s12); font-size: calc(var(--fs-label)); line-height: 1.5 }
+/* press release: the dateline opens the first paragraph (city in Manrope caps, date in Plex Mono); media contact; PDF */
+.elementor .c-press-dateline { white-space: normal }
+.elementor .c-press-city { font: 700 calc(var(--fs-caption))/1 var(--f-body); letter-spacing: var(--ls-caption); text-transform: uppercase; color: var(--ink) }
+.elementor .c-press-dateline .c-post-date { color: var(--ink) }
+.elementor .c-prose .c-press-contact { margin-top: var(--space-48) }
+.elementor .c-prose .c-press-contact h2 { margin: 0 0 var(--s12); font-size: calc(var(--fs-h4)) }
+.elementor .c-prose .c-press-contact p { margin: var(--s12) 0 0; font-size: calc(var(--fs-label)); line-height: 1.5 }
+.elementor .c-prose .c-press-pdf { margin-top: var(--space-48) }
+.elementor .c-prose .c-press-pdf a { color: var(--ink); text-decoration: none }
+
+/* ---------- cards (related and listing grids): 16:9 image, kind · date, title, "Read more"; the whole card is the link ---------- */
+.elementor :is(.c-post-cards, .c-blog-grid) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule) }
+.elementor .c-post-card { display: flex; flex-direction: column; gap: var(--space-24); padding: var(--space-24); background: #fff; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); color: var(--ink); transition: background-color .25s var(--ease) }
+.elementor .c-post-card:hover { background: var(--raised) }
+.elementor :is(.c-post-card-media, .c-blog-media, .c-event-media) { display: block; aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: hidden; background: var(--ink) }
+.elementor :is(.c-post-card-media, .c-blog-media, .c-event-media) img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transition: transform .7s var(--ease) }
+.elementor :is(.c-post-card, .c-blog-lead, .c-event-card):hover img { transform: scale(1.03) }
+.elementor .c-post-card-text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s12); flex: 1 }
+.elementor .c-post-card-meta .c-post-cat { font-size: calc(var(--fs-caption)); letter-spacing: var(--ls-caption); color: var(--ink3) }
+.elementor .c-post-card-title { font: 600 calc(var(--fs-news))/var(--lh-news) var(--f-display); letter-spacing: var(--ls-news); color: var(--ink); margin: 0; text-wrap: pretty; transition: color .2s var(--ease) }
+.elementor :is(.c-post-card, .c-blog-lead):hover :is(.c-post-card-title, .c-blog-lead-title), .elementor .c-event-card:hover .c-event-title { color: var(--lb) }
+/* "Read more" / "Learn more": a text link look; the arrow steps on hover */
+.elementor .c-card-go { display: inline-flex; align-items: center; gap: var(--s8); margin-top: auto; padding-top: var(--s12); font: 600 calc(var(--fs-nav))/1.2 var(--f-body); color: var(--ink) }
+.elementor .c-card-go svg { transition: transform .3s var(--ease) }
+.elementor :is(.c-post-card, .c-blog-lead, .c-event-card):hover .c-card-go { color: var(--lb) }
+.elementor :is(.c-post-card, .c-blog-lead, .c-event-card):hover .c-card-go svg { transform: translateX(var(--s4)) }
+.elementor :is(.c-post-card, .c-blog-lead, .c-event-card):focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 0 }
+
+/* ---------- closing card ---------- */
+.elementor .c-post-close { position: relative; isolation: isolate; overflow: hidden; align-items: center; justify-content: center; min-height: clamp(20rem, 32vw, 28rem); padding: var(--space-96) var(--rin); border-radius: var(--r-lg) }
+.elementor .c-post-close::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 42% 60% at 50% 50%, rgba(10,10,11,.72) 0%, rgba(10,10,11,0) 100%) }
+.elementor .c-post-close .c-duo span { color: rgba(255,255,255,.5) }
+
+@media (max-width: 809px) {
+  .elementor .c-post-crumbs [aria-current] { display: none }
+  .elementor .c-post-cards { grid-template-columns: 1fr; overflow: visible }
+  .elementor .c-post-card { padding: var(--s16) }
+  .elementor .c-post-close { padding: var(--space-96) var(--space-24) }
+  .elementor .c-post-close::before { background: radial-gradient(ellipse 80% 55% at 50% 50%, rgba(10,10,11,.78) 0%, rgba(10,10,11,.2) 100%) }
+}
+
+/* ---------- listings (Theme Builder archives): the frame's sections run line to line; only text and cards are inset ---------- */
+.elementor .c-blog-frame { background: #fff; border-inline: 1px solid var(--rule) }
+.elementor .c-blog-head { padding: var(--space-48) 0 var(--space-64) }
+.elementor .c-list-crumbs { justify-content: flex-start; margin-bottom: var(--space-32) }
+.elementor .c-blog-title { margin: 0; color: var(--ink); font: 600 calc(var(--fs-h1))/var(--lh-h1) var(--f-display); letter-spacing: var(--ls-h1); text-wrap: balance }
+.elementor .c-blog-lede { margin: var(--space-24) 0 0; max-width: 60ch; color: var(--ink2); font: 500 calc(var(--fs-lede))/var(--lh-lede) var(--f-body); text-wrap: pretty }
+.elementor .c-list-sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s8) var(--space-24); padding: var(--space-64) 0 var(--space-40); scroll-margin-top: calc(var(--hdr) + var(--space-24)) }
+.elementor .c-list-h2 { margin: 0; color: var(--ink); font: 600 calc(var(--fs-h2))/var(--lh-h2) var(--f-display); letter-spacing: var(--ls-h2); text-wrap: balance }
+.elementor .c-list-all { display: inline-flex; align-items: center; gap: var(--s8); min-height: 2.75rem; font: 600 calc(var(--fs-nav))/1.2 var(--f-body); color: var(--lb); transition: color .2s var(--ease) }
+.elementor .c-list-all:hover { color: var(--ink) }
+.elementor .c-list-all svg { transition: transform .3s var(--ease) }
+.elementor .c-list-all:hover svg { transform: translateX(var(--s4)) }
+.elementor .c-list-head + .c-list-press .c-list-sec-head, .elementor .c-list-head + .c-list-upcoming .c-list-sec-head { padding-top: 0 }
+
+/* lead card: image (2 of 3) beside the text (1 of 3) from 1200px; the whole card is the link */
+.elementor .c-blog-lead { display: grid; grid-template-columns: 1fr; margin-inline: calc(-1 * var(--in)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); color: var(--ink); transition: background-color .25s var(--ease) }
+.elementor .c-blog-lead:hover { background: var(--raised) }
+.elementor .c-blog-lead-media { margin: var(--s16) }
+.elementor .c-blog-lead-text { display: flex; flex-direction: column; align-items: flex-start; padding: var(--space-32) var(--in) var(--in) }
+.elementor .c-blog-lead-title { margin: var(--space-24) 0 0; color: var(--ink); font: 600 calc(var(--fs-h3))/var(--lh-h3) var(--f-display); letter-spacing: var(--ls-h3); text-wrap: balance; transition: color .2s var(--ease) }
+.elementor .c-blog-lead-lede { margin: var(--s16) 0 0; color: var(--ink2); font: 500 calc(var(--fs-body))/var(--lh-body) var(--f-body); text-wrap: pretty }
+.elementor .c-blog-lead-by { margin: var(--s16) 0 0; font: 500 calc(var(--fs-label))/1.5 var(--f-body); color: var(--ink3) }
+.elementor .c-blog-lead .c-card-go { padding-top: var(--space-24) }
+.elementor .c-blog-grid { grid-template-columns: 1fr; margin-inline: calc(-1 * var(--in)); border-left: 0; border-top: 0 }
+.elementor .c-blog-grid .c-post-card { padding: var(--s16); border-right: 0 }
+.elementor .c-blog-grid .c-post-card:last-child { border-bottom: 0 }
+.elementor .c-list-press .c-blog-grid .c-post-card:last-child, .elementor .c-list-grid .c-blog-grid .c-post-card:last-child { border-bottom: 0 }
+@media (min-width: 810px) {
+  .elementor .c-blog-lead { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .elementor .c-blog-lead-media { margin: var(--space-24) }
+  .elementor .c-blog-lead-text { justify-content: flex-end; border-left: 1px solid var(--rule); padding: var(--in) }
+  .elementor .c-blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .elementor .c-blog-grid .c-post-card { padding: var(--space-24); border-bottom: 1px solid var(--rule) }
+  .elementor .c-blog-grid .c-post-card:nth-child(2n+1) { border-right: 1px solid var(--rule) }
+}
+@media (min-width: 1200px) {
+  .elementor .c-blog-lead { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .elementor .c-blog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .elementor .c-blog-grid .c-post-card { border-right: 1px solid var(--rule) }
+  .elementor .c-blog-grid .c-post-card:nth-child(3n) { border-right: 0 }
+}
+
+@media (min-width: 1600px) { .elementor .c-blog-lead { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) } }  /* 4 + 2 floorplan columns once the text column is wide enough */
+
+/* In the News: outlet · headline · date, each row a link out; hairlines line to line */
+.elementor .c-cov-list { margin: 0 calc(-1 * var(--in)); padding: 0; list-style: none; border-top: 1px solid var(--rule) }
+.elementor .c-cov { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'outlet date' 'title go'; gap: var(--s8) var(--space-24); align-items: center; padding: var(--space-24) var(--in); border-bottom: 1px solid var(--rule); color: var(--ink); transition: background-color .25s var(--ease) }
+.elementor .c-cov:hover { background: var(--raised) }
+.elementor .c-cov-outlet { grid-area: outlet; font: 700 calc(var(--fs-caption))/var(--lh-caption) var(--f-body); letter-spacing: var(--ls-caption); text-transform: uppercase; color: var(--ink3) }
+.elementor .c-cov-title { grid-area: title; font: 600 calc(var(--fs-news))/var(--lh-news) var(--f-display); letter-spacing: var(--ls-news); text-wrap: pretty; transition: color .2s var(--ease) }
+.elementor .c-cov-date { grid-area: date; justify-self: end; font: 400 calc(var(--fs-meta))/var(--lh-meta) var(--f-mono); letter-spacing: var(--ls-meta); text-transform: uppercase; color: var(--ink3); white-space: nowrap }
+.elementor .c-cov-go { grid-area: go; justify-self: end; display: grid; color: var(--ink3); transition: color .2s var(--ease), transform .3s var(--ease) }
+.elementor .c-cov:hover :is(.c-cov-title, .c-cov-go) { color: var(--lb) }
+.elementor .c-cov:hover .c-cov-go { transform: translate(2px, -2px) }
+@media (min-width: 810px) {
+  .elementor .c-cov { grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr) auto 1rem; grid-template-areas: 'outlet title date go'; padding-block: var(--space-32) }
+}
+
+/* media kit: logos · boilerplate · media contact, three cells on the floorplan */
+.elementor .c-kit { display: grid; grid-template-columns: 1fr; margin: 0 calc(-1 * var(--in)); border-top: 1px solid var(--rule) }
+.elementor .c-kit-cell { padding: var(--space-32) var(--in) var(--in); border-bottom: 1px solid var(--rule) }
+.elementor .c-kit-cell:last-child { border-bottom: 0 }
+.elementor .c-kit-h { margin: 0 0 var(--space-24); color: var(--ink); font: 600 calc(var(--fs-h4))/var(--lh-h4) var(--f-display); letter-spacing: var(--ls-h4) }
+.elementor .c-kit-files { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule) }
+.elementor .c-kit-file { display: flex; align-items: center; gap: var(--s12); min-height: 3rem; border-bottom: 1px solid var(--rule); color: var(--ink); transition: color .2s var(--ease) }
+.elementor .c-kit-name { flex: 1; font: 600 calc(var(--fs-label))/1.4 var(--f-body) }
+.elementor .c-kit-type { font: 400 calc(var(--fs-meta))/1 var(--f-mono); letter-spacing: var(--ls-meta); text-transform: uppercase; color: var(--ink3) }
+.elementor .c-kit-file svg { color: var(--ink3); transition: color .2s var(--ease) }
+.elementor .c-kit-file:hover, .elementor .c-kit-file:hover svg { color: var(--lb) }
+.elementor .c-kit-note { margin: var(--s16) 0 0; font: 500 calc(var(--fs-label))/1.5 var(--f-body); color: var(--ink3) }
+.elementor .c-kit-about { font: 500 calc(var(--fs-label))/1.6 var(--f-body); color: var(--ink2) }
+.elementor .c-kit-about p { margin: 0 }
+.elementor .c-kit-about p + p { margin-top: var(--s12) }
+.elementor .c-kit-about a, .elementor .c-kit-contact a { color: var(--lb); text-decoration: underline; text-underline-offset: .2em }
+.elementor .c-kit .c-copy-text { margin-top: var(--space-24) }
+.elementor .c-kit-contact { font: 500 calc(var(--fs-body))/1.6 var(--f-body); color: var(--ink) }
+.elementor .c-kit-contact p { margin: 0 }
+@media (min-width: 1200px) {
+  .elementor .c-kit { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .elementor .c-kit-cell { border-bottom: 0; border-right: 1px solid var(--rule) }
+  .elementor .c-kit-cell:last-child { border-right: 0 }
+}
+
+/* events: a text panel beside a 16:9 image; Date / Location / Type as hairline rows, values in Plex Mono */
+.elementor .c-event-list { display: grid; grid-template-columns: 1fr; margin: 0 calc(-1 * var(--in)); border-top: 1px solid var(--rule) }
+.elementor .c-event-card { display: grid; grid-template-columns: 1fr; border-bottom: 1px solid var(--rule); color: var(--ink); transition: background-color .25s var(--ease) }
+.elementor .c-event-card:hover { background: var(--raised) }
+.elementor .c-event-list > .c-event-card:last-child { border-bottom: 0 }
+.elementor :is(.c-event-card, .c-event-panel) .c-event-media { order: -1; margin: var(--s16) var(--s16) 0 }
+.elementor :is(.c-event-card, .c-event-panel) .c-event-text { display: flex; flex-direction: column; align-items: stretch; padding: var(--space-24) var(--in) var(--in) }
+.elementor .c-event-kind { display: flex; align-items: center; gap: var(--s12); margin: 0; font: 700 calc(var(--fs-caption))/var(--lh-caption) var(--f-body); letter-spacing: var(--ls-caption); text-transform: uppercase; color: var(--ink3) }
+.elementor .c-event-kind::before { content: ''; width: 6px; height: 6px; border-radius: 1px; background: var(--blue) }
+.elementor .is-compact .c-event-kind::before { background: var(--dots) }
+.elementor .c-event-title { margin: var(--s16) 0 var(--space-24); color: var(--ink); font: 600 calc(var(--fs-h3))/var(--lh-h3) var(--f-display); letter-spacing: var(--ls-h3); text-wrap: balance; transition: color .2s var(--ease) }
+.elementor .is-compact .c-event-title { font: 600 calc(var(--fs-h4))/var(--lh-h4) var(--f-display); letter-spacing: var(--ls-h4) }
+.elementor .c-event-facts { margin: 0; border-top: 1px solid var(--rule) }
+.elementor .c-event-row { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--s16); align-items: baseline; padding: var(--s12) 0; border-bottom: 1px solid var(--rule) }
+.elementor .c-event-row dt { font: 700 calc(var(--fs-caption))/var(--lh-caption) var(--f-body); letter-spacing: var(--ls-caption); text-transform: uppercase; color: var(--ink3) }
+.elementor .c-event-row dd { margin: 0; font: 400 calc(var(--fs-meta))/var(--lh-meta) var(--f-mono); letter-spacing: var(--ls-meta); text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--ink) }
+.elementor .c-event-card .c-card-go { padding-top: var(--space-24) }
+.elementor .c-event-empty { margin: 0; padding: var(--space-32) var(--in); border-top: 1px solid var(--rule); margin-inline: calc(-1 * var(--in)); font: 500 calc(var(--fs-body))/var(--lh-body) var(--f-body); color: var(--ink2) }
+.elementor .c-event-empty a { color: var(--lb); font-weight: 600 }
+/* past events: a grid of compact cards (image on top) */
+.elementor .c-event-list-past .c-event-card { border-bottom: 1px solid var(--rule) }
+/* the event single: the same panel under the title, with Register and Add to calendar */
+.elementor .c-event-slot { grid-column: 1 / -1 }
+.elementor .c-event-panel { display: grid; grid-template-columns: 1fr }
+.elementor .c-event-cta { display: flex; flex-wrap: wrap; gap: var(--s12); margin-top: var(--space-32) }
+.elementor .c-event-over { margin: 0; font: 500 calc(var(--fs-label))/1.5 var(--f-body); color: var(--ink3) }
+.elementor .c-event-over a { color: var(--lb); font-weight: 600 }
+@media (min-width: 810px) {
+  .elementor :is(.c-event-card:not(.is-compact), .c-event-panel) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+  .elementor :is(.c-event-card:not(.is-compact), .c-event-panel) .c-event-media { order: 0; margin: var(--space-24); border-radius: var(--r-md) }
+  .elementor :is(.c-event-card:not(.is-compact), .c-event-panel) .c-event-text { padding: var(--in); border-right: 1px solid var(--rule) }
+  .elementor .c-event-list-past { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .elementor .c-event-list-past .c-event-card:nth-child(2n+1) { border-right: 1px solid var(--rule) }
+  .elementor .c-event-list-past .c-event-media { margin: var(--space-24) var(--space-24) 0 }
+  .elementor .c-event-list-past .c-event-text { padding: var(--space-24) }
+}
+@media (min-width: 1200px) {
+  .elementor .c-event-list-past { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .elementor .c-event-list-past .c-event-card { border-right: 1px solid var(--rule) }
+  .elementor .c-event-list-past .c-event-card:nth-child(3n) { border-right: 0 }
+}
+/* related events on the event single sit in a plain container: no negative inset there */
+.elementor .c-post-slot > .c-event-list-past { margin: 0; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule) }
+
+@media (prefers-reduced-motion: reduce) {
+  .elementor :is(.c-post-card-media img, .c-blog-media img, .c-event-media img, .c-card-go svg, .c-list-all svg, .c-cov-go, .c-post-toc a, .c-post-rail, .c-post-aside), .c-toast { transition: none }
+}
+/* tap targets >= 44px (audit 2026-12-14): breadcrumbs, contents list, share buttons */
+.elementor .c-post-crumbs a { display: inline-flex; align-items: center; min-height: 2.75rem }
+.elementor .c-post-toc a { display: flex; align-items: center; min-height: 2.75rem }
+.elementor .c-share { min-width: 2.75rem; min-height: 2.75rem }
+.elementor .c-post-sep { font-size: inherit } /* 16 Dec P19: the dot takes its line's size (it fell back to 17) */
+/* Audit fix 16 Dec 2026 (P14/P16): hairline card grids keep the 48 / 32 / 20 text inset from their lines; a short last row ends
+   in a MeshFill cell drawn with the same rules */
+.elementor :is(.c-post-cards, .c-blog-grid) .c-post-card { padding-inline: var(--in) }
+.elementor :is(.c-event-card, .c-event-panel) .c-event-text, .elementor .c-event-list-past .c-event-text { padding-inline: var(--in) }
+.elementor :is(.c-blog-grid, .c-event-list-past, .c-post-cards)::after { background: linear-gradient(to right, var(--mesh-light) 1px, transparent 1px) 0 0 / 1rem 1rem, linear-gradient(to bottom, var(--mesh-light) 1px, transparent 1px) 0 0 / 1rem 1rem, #fff; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); min-height: 1px }
+@media (min-width: 810px) and (max-width: 1199.98px) { .elementor :is(.c-blog-grid, .c-event-list-past):has(> :last-child:nth-child(2n+1))::after { content: ''; grid-column: span 1 } }
+@media (min-width: 1200px) {
+  .elementor :is(.c-blog-grid, .c-event-list-past, .c-post-cards):has(> :last-child:nth-child(3n+1))::after { content: ''; grid-column: span 2 }
+  .elementor :is(.c-blog-grid, .c-event-list-past, .c-post-cards):has(> :last-child:nth-child(3n+2))::after { content: ''; grid-column: span 1 } }
+.elementor .c-event-list-past::after { border-right: 0 }
+
+/* Audit fix 2 (16 Dec): related cards run line to line so their text sits 48 from the floorplan lines; the event panel's image fills
+   its cell (no empty cell below it); the H1 sits between the 4 middle columns, 48 clear of the lines */
+@media (min-width: 1200px) {
+  .elementor .c-post-slot:has(> .c-post-cards) { margin-inline: calc(-1 * var(--in) - 1px) }
+  .elementor .c-post-title { max-width: calc(min(100vw - 2 * var(--space-edge), var(--width-max)) * 4 / 6 - 2 * var(--in)) }
+}
+@media (min-width: 810px) {
+  .elementor .c-event-panel { align-items: stretch }
+  .elementor .c-event-panel .c-event-media { aspect-ratio: auto; align-self: stretch; min-height: 14rem }
+  .elementor .c-event-panel .c-event-media { position: relative }
+  .elementor .c-event-panel .c-event-media img { position: absolute; inset: 0 }
+}
+.elementor :is(.c-blog-grid, .c-event-list-past, .c-post-cards)::after { background-repeat: round }
+@media (min-width: 810px) {
+  /* newsletter band: the form column starts on the centre floor line plus the text inset */
+  .elementor .c-post-band-news { column-gap: 0 }
+  .elementor .c-post-band-news > :nth-child(2) { padding-left: var(--in) }
+}

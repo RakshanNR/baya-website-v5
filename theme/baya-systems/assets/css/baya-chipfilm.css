@@ -1,0 +1,41 @@
+/* Chip film (Home option, 8 Dec 2026): see inc/chipfilm.php. Same look as the Framer component UP4_ChipFilm.tsx.
+   Audit 2026-12-10: type moved onto the Typography Rules sheet (Eyebrow 14, H1/H2 600 + sheet leading/tracking, Lead 20/19/17
+   Manrope 500, Label 14/500, KPI in IBM Plex Mono 500 48/28) and chips to 44px tap height. Mirror in UP4_ChipFilm.tsx. */
+.elementor .c-chipfilm { position: relative; display: block; width: 100%; height: var(--cf-h, 770vh); min-height: 640px; padding: 0; background: #0A0A0B; color: #fff; overflow: visible }
+.c-chipfilm * { box-sizing: border-box }
+.c-chipfilm .cf-stage { position: sticky; top: 0; height: 100vh; height: 100svh; width: 100%; overflow: hidden }
+.c-chipfilm .cf-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #0A0A0B }
+.c-chipfilm .cf-scrim { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(10,10,11,.86) 0%, rgba(10,10,11,.55) 34%, rgba(10,10,11,0) 62%), linear-gradient(0deg, rgba(10,10,11,.7) 0%, rgba(10,10,11,0) 30%) }
+.c-chipfilm .cf-beat { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 var(--edge, 40px) 88px; max-width: var(--max, 1840px); margin: 0 auto;
+  opacity: 0; transform: translateY(12px); transition: opacity .45s cubic-bezier(.2,.7,.1,1), transform .6s cubic-bezier(.2,.7,.1,1); pointer-events: none }
+.c-chipfilm .cf-beat.on { opacity: 1; transform: none; pointer-events: auto }
+.c-chipfilm .cf-in { max-width: 640px; display: flex; flex-direction: column; gap: 20px }
+.c-chipfilm .cf-eb { display: flex; align-items: center; gap: 12px; margin: 0; font: 700 14px/1.2 var(--f-body, Manrope), sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #fff }
+.c-chipfilm .cf-eb::before { content: ''; width: 6px; height: 6px; background: #0086FF; border-radius: 1px }
+.c-chipfilm .cf-h { margin: 0; font: 600 44px/1.05 var(--f-head, Poppins), sans-serif; letter-spacing: -.03em; color: #fff; text-wrap: balance }
+.c-chipfilm .cf-h.h1 { font-size: 64px; line-height: 1.05; letter-spacing: -.0375em }
+.c-chipfilm .cf-h span { display: block; color: rgba(255,255,255,.6) }
+.c-chipfilm .cf-p { margin: 0; max-width: 540px; font: 500 20px/1.45 var(--f-body, Manrope), sans-serif; color: rgba(255,255,255,.8); text-wrap: pretty }
+.c-chipfilm .cf-stats { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 4px }
+.c-chipfilm .cf-stat b { display: block; font: 500 48px/1 var(--f-mono, 'IBM Plex Mono'), monospace; letter-spacing: -.02em; font-variant-numeric: tabular-nums }
+.c-chipfilm .cf-stat small { display: block; margin-top: 8px; font: 500 14px/1.5 var(--f-body, Manrope), sans-serif; color: rgba(255,255,255,.72) }
+.c-chipfilm .cf-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px }
+.c-chipfilm .cf-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 12px 20px; border-radius: 4px; font: 600 15px/1.2 var(--f-body, Manrope), sans-serif; text-decoration: none; white-space: nowrap;
+  background: #fff; color: #0A0A0B; border: 1px solid #fff; transition: background-color .3s, color .3s, border-color .3s }
+.c-chipfilm .cf-btn:hover { background: #0086FF; color: #fff; border-color: #0086FF }
+.c-chipfilm .cf-btn.g { background: rgba(18,19,24,.6); color: #fff; border-color: rgba(255,255,255,.24) }
+.c-chipfilm .cf-btn.g:hover { background: #1C1E25; border-color: rgba(255,255,255,.42) }
+.c-chipfilm .cf-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 12px 16px; border: 1px solid rgba(255,255,255,.24); border-radius: 4px; color: #fff; text-decoration: none; font: 500 14px/1 var(--f-body, Manrope), sans-serif; transition: border-color .3s }
+.c-chipfilm .cf-chip:hover { border-color: #fff }
+.c-chipfilm a:focus-visible { outline: 2px solid #0086FF; outline-offset: 2px }
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .c-chipfilm .cf-h { font-size: 38px } .c-chipfilm .cf-h.h1 { font-size: 57px } .c-chipfilm .cf-p { font-size: 19px } .c-chipfilm .cf-stat b { font-size: 42px }
+}
+@media (max-width: 809.98px) {
+  .c-chipfilm .cf-scrim { background: linear-gradient(0deg, rgba(10,10,11,.92) 0%, rgba(10,10,11,.7) 42%, rgba(10,10,11,0) 72%) }
+  .c-chipfilm .cf-beat { padding: 0 20px 48px }
+  .c-chipfilm .cf-h { font-size: 28px } .c-chipfilm .cf-h.h1 { font-size: 36px } .c-chipfilm .cf-p { font-size: 17px }
+  .c-chipfilm .cf-stats { gap: 24px } .c-chipfilm .cf-stat b { font-size: 28px } .c-chipfilm .cf-in { gap: 16px }
+}
+@media (prefers-reduced-motion: reduce) { .c-chipfilm .cf-beat { transition: none; transform: none } }
