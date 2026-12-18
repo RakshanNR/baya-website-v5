@@ -1,0 +1,12 @@
+/*
+Theme Name:   Baya Systems 4.0
+Theme URI:    https://bayasystems.com
+Description:  Child theme of Hello Elementor for the bayasystems.com 4.0 rebuild. Carries the Baya design system (Master Visual Architecture v2.0): fonts, tokens, adaptive type scale and the .c-* component classes; the motion layer is added with the home page.
+Author:       Baya Systems
+Template:     hello-elementor
+Version:      0.1.0
+Requires at least: 6.5
+Requires PHP: 8.0
+Text Domain:  baya-systems
+*/
+/* Styles live in assets/css/baya.css (enqueued from functions.php). */

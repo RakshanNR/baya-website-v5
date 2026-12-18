@@ -1,0 +1,191 @@
+{
+ "pages": [
+  {
+   "slug": "index",
+   "id": 2875,
+   "wp_slug": "home-next",
+   "name": "Home",
+   "seo_title": "Baya Systems | The Connectivity Platform for Every Silicon",
+   "seo_desc": "Baya Systems: WeaveIP system IP and WeaverPro system software. The connectivity platform for every silicon, from concept to design to deployment."
+  },
+  {
+   "slug": "technology",
+   "id": 2168,
+   "wp_slug": "technology",
+   "name": "Technology",
+   "seo_title": "Technology: Unified Fabric | Baya Systems",
+   "seo_desc": "Software-defined unified fabric technology: one transport for coherent, non-coherent and custom protocols, scaling to 256 chiplets with best-in-class PPA."
+  },
+  {
+   "slug": "products",
+   "id": 2808,
+   "wp_slug": "products",
+   "name": "Products",
+   "seo_title": "Products: WeaveIP and WeaverPro | Baya Systems",
+   "seo_desc": "WeaveIP system IP (Calico, Cashmere, Chiffon-AI, NeuraScale, D2D IP, hardened fabric solution) and WeaverPro system software (FabricStudio, CacheStudio, SystemStudio)."
+  },
+  {
+   "slug": "markets",
+   "id": 1936,
+   "wp_slug": "markets",
+   "name": "Markets",
+   "seo_title": "Markets | Baya Systems",
+   "seo_desc": "Baya Systems fabric IP and design software for data center, AI acceleration, infrastructure, automotive and physical AI, and IoT."
+  },
+  {
+   "slug": "resources",
+   "id": 2615,
+   "wp_slug": "resources",
+   "name": "Resources",
+   "seo_title": "Resources | Baya Systems",
+   "seo_desc": "Blogs, white papers, webinars, videos, podcasts and a glossary on SoC and chiplet data movement."
+  },
+  {
+   "slug": "news",
+   "id": null,
+   "wp_slug": "news",
+   "name": "News",
+   "seo_title": "News | Baya Systems",
+   "seo_desc": "Baya Systems press releases, media coverage, newsletters, events and awards."
+  },
+  {
+   "slug": "company",
+   "id": null,
+   "wp_slug": "company",
+   "name": "Company",
+   "seo_title": "Company | Baya Systems",
+   "seo_desc": "About Baya Systems: mission, leadership, board, investors, partners, careers, offices and quality."
+  },
+  {
+   "slug": "careers",
+   "id": 2840,
+   "wp_slug": "careers",
+   "name": "Careers",
+   "seo_title": "Careers | Baya Systems",
+   "seo_desc": "Careers at Baya Systems: build the connectivity platform for intelligent compute in Santa Clara, Austin, Cambridge and Bengaluru."
+  },
+  {
+   "slug": "customer-support",
+   "id": 2827,
+   "wp_slug": "customer-support",
+   "name": "Customer Support",
+   "seo_title": "Customer Support | Baya Systems",
+   "seo_desc": "Baya Systems customer support portal, tickets and documentation."
+  },
+  {
+   "slug": "contact",
+   "id": 2592,
+   "wp_slug": "contact",
+   "name": "Contact",
+   "seo_title": "Contact | Baya Systems",
+   "seo_desc": "Contact Baya Systems for product inquiries, partnerships, sales, press and support."
+  }
+ ],
+ "fold": [
+  {
+   "id": 2765,
+   "slug": "weaveip",
+   "path": "/weaveip/"
+  },
+  {
+   "id": 2467,
+   "slug": "non-coherent-fabric",
+   "path": "/non-coherent-fabric/"
+  },
+  {
+   "id": 2477,
+   "slug": "coherent-fabric",
+   "path": "/coherent-fabric/"
+  },
+  {
+   "id": 2487,
+   "slug": "custom-fabric",
+   "path": "/custom-fabric/"
+  },
+  {
+   "id": 2817,
+   "slug": "neurascale",
+   "path": "/neurascale/"
+  },
+  {
+   "id": 2507,
+   "slug": "die-to-die-ip",
+   "path": "/die-to-die-ip/"
+  },
+  {
+   "id": 2773,
+   "slug": "weaverpro",
+   "path": "/weaverpro/"
+  },
+  {
+   "id": 2517,
+   "slug": "fabricstudio",
+   "path": "/fabricstudio/"
+  },
+  {
+   "id": 2527,
+   "slug": "cachestudio",
+   "path": "/cachestudio/"
+  },
+  {
+   "id": 2798,
+   "slug": "platform",
+   "path": "/platform/"
+  },
+  {
+   "id": 2437,
+   "slug": "build-or-buy",
+   "path": "/platform/build-or-buy/"
+  },
+  {
+   "id": 2432,
+   "slug": "solutions",
+   "path": "/solutions/"
+  },
+  {
+   "id": 2548,
+   "slug": "ai-data-center",
+   "path": "/solutions/ai-data-center/"
+  },
+  {
+   "id": 2564,
+   "slug": "automotive",
+   "path": "/solutions/automotive/"
+  },
+  {
+   "id": 2556,
+   "slug": "networking-infrastructure",
+   "path": "/solutions/networking-infrastructure/"
+  },
+  {
+   "id": 2581,
+   "slug": "about",
+   "path": "/about/"
+  },
+  {
+   "id": 2597,
+   "slug": "awards",
+   "path": "/awards/"
+  },
+  {
+   "id": 2575,
+   "slug": "customers",
+   "path": "/customers/"
+  },
+  {
+   "id": 2834,
+   "slug": "podcasts",
+   "path": "/podcasts/"
+  },
+  {
+   "id": 2642,
+   "slug": "glossary",
+   "path": "/glossary/"
+  },
+  {
+   "id": 2782,
+   "slug": "quality-policy",
+   "path": "/quality-policy/"
+  }
+ ]
+}
