@@ -1,0 +1,373 @@
+<!-- v5 home r2 (hand-built). Copy is the proposal's, word for word. {{tokens}} are filled by brand.py home() from the processed proposal index. -->
+
+<!-- 01 hero -->
+<section class="h-sec h-hero">
+  <picture class="h-hero-art">
+    <source media="(max-width:900px)" srcset="assets/img/chip-exploded-stack-hero-small.webp">
+    <img src="assets/img/chip-exploded-stack-hero.webp" alt="An exploded chip package: compute dies, I/O dies and an HBM stack lifted above the interposer, with the on-die fabric lit blue" width="2560" height="1440" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="h-g">
+    <div class="h-hero-copy">
+      <h1 class="rv d1">The connectivity platform <span>for every silicon.</span></h1>
+      <p class="h-lead rv d2"><b>Any requirement. One platform.</b> Silicon-proven fabric IP and AI-first system software that take SoC and chiplet connectivity from concept to design to deployment.</p>
+      <div class="h-ctas rv d3">
+        <a href="products.html" class="btn btn-primary">Explore the products{{arrow}}</a>
+        <a class="h-play" href="#film"><i aria-hidden="true"></i>Watch the story</a>
+      </div>
+    </div>
+  </div>
+  <div class="h-brands rv d4">
+    <div class="h-brands-in">
+      <a href="products.html#weaveip"><img src="assets/img/weaveip.webp" alt="WeaveIP" width="700" height="150"><small>System IP</small></a>
+      <a href="products.html#weaverpro"><img src="assets/img/weaverpro.webp" alt="WeaverPro" width="700" height="117"><small>System software</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- 02 numbers -->
+<section class="h-sec h-stats">
+<div class="h-g">
+  <div class="h-stat s1 rv">
+    <div class="n" data-count="3" data-suffix="×">3×</div>
+    <div class="l">faster time to market</div>
+  </div>
+  <div class="h-stat s2 rv d1">
+    <div class="n">66% · 33%</div>
+    <div class="l">higher performance, lower area vs. standard designs</div>
+  </div>
+  <div class="h-stat s3 rv d2">
+    <div class="n" data-count="256" data-suffix="">256</div>
+    <div class="l">chiplets on one coherent fabric</div>
+  </div>
+  <div class="h-stat s4 rv d3">
+    <div class="n">Proven</div>
+    <div class="l">in tape-outs, test chips and emulation of every customer design</div>
+  </div>
+  <div class="h-stats-art">
+    <img src="assets/img/die-to-die-link-macro.webp" alt="Close view of the link between two dies, with data moving across it" width="608" height="1080" loading="lazy" decoding="async">
+  </div>
+</div>
+</section>
+
+<!-- 03 film -->
+<section class="h-sec h-film" id="film">
+<div class="h-g">
+  <div class="h-lab rv"><span class="h-eb">The 30-second story</span></div>
+  <div class="h-head">
+    <h2 class="rv d1">Data movement decides<br><span class="grad">what your silicon can do.</span></h2>
+  </div>
+  <div class="h-film-box">
+    <div class="film-wrap rv" data-film="overview"></div>
+  </div>
+</div>
+</section>
+
+<!-- 04 problem -->
+<section class="h-sec h-prob" id="problem">
+<div class="h-g">
+  <div class="h-lab rv"><span class="h-eb">The numbers behind the bottleneck</span></div>
+  <div class="h-head">
+    <h2 class="rv d1">Explore the problem<br><span class="grad">we solve.</span></h2>
+    <p class="h-lead rv d2">Bandwidth, energy, scale, schedule and risk now all hinge on how data moves. Drag the slider to watch the paths multiply.</p>
+  </div>
+
+  <div class="h-cell c3 e-l h-gap rv">
+    <span class="h-tag">Widening data-movement gap</span>
+    <h3>Accelerators stall when data arrives late</h3>
+    {{gap}}
+    <div class="h-big">~50% / year</div>
+    <p>Compute performance grows ~60% a year, memory ~7%: the gap between them widens ~50% every year.</p>
+    <p class="h-src">Source: Hennessy &amp; Patterson, Computer Architecture.</p>
+  </div>
+  <div class="h-cell c3 e-r h-energy rv d1">
+    <span class="h-tag">Energy per 32-bit operation · 45 nm · log scale</span>
+    <h3>Moving data costs more than computing on it</h3>
+    <div class="h-dim">
+      <div class="r"><span>32-bit add</span><i style="--w:9.5%"></i><b>0.1 pJ</b></div>
+      <div class="r"><span>32-bit multiply</span><i style="--w:46.8%"></i><b>3.7 pJ</b></div>
+      <div class="r"><span>SRAM read</span><i style="--w:49.9%"></i><b>5 pJ</b></div>
+      <div class="r on"><span>DRAM read</span><i style="--w:100%"></i><b>640 pJ</b></div>
+    </div>
+    <div class="h-big">~6,400×</div>
+    <p>A DRAM read costs ~6,400× a 32-bit add. Up to half of system energy goes to moving data.</p>
+    <p class="h-src">Sources: M. Horowitz, ISSCC 2014; Mutlu et al.</p>
+  </div>
+
+  <div class="h-paths rv" data-paths>
+    <div class="h-paths-copy">
+      <span class="h-tag">Chiplets and scale compound the problem</span>
+      <h3>The paths to connect grow with the square</h3>
+      <div class="h-count" data-pc>120</div>
+      <p><span data-pn>16</span> agents → point-to-point paths that must stay coherent, ordered and deadlock-free.</p>
+      <input type="range" min="0" max="100" value="50" aria-label="Number of agents">
+      <div class="rticks"><button data-n="4">4</button><button data-n="8">8</button><button data-n="16">16</button><button data-n="32">32</button><button data-n="64">64</button></div>
+      <p class="pstate" data-ps></p>
+    </div>
+    <div class="h-paths-art h-br"><canvas aria-hidden="true"></canvas></div>
+  </div>
+
+  <div class="h-cell c2 e-l rv">
+    <span class="h-tag">Complexity</span>
+    <h3>8 new interconnect specs in 11 months</h3>
+    <div class="h-specs">
+      <span>AXI</span><span>CHI</span><span>PCIe 7</span><span>CXL 4</span><span>UCIe 3</span><span>UALink</span><span>Ultra Ethernet</span><span>+ custom</span>
+    </div>
+    <p class="h-src">More protocols and features, all connected correctly in one system. PCIe bandwidth doubles every 3 years; UCIe ships a new version yearly.</p>
+  </div>
+  <div class="h-cell c2 rv d1">
+    <span class="h-tag">Time to market</span>
+    <h3>Silicon now runs on a yearly clock</h3>
+    <div class="h-ttm">
+      <div><div class="t">Typical leading-edge chip, concept to tape-out</div><div class="v">2–3 years</div><i style="--w:100%"></i></div>
+      <div class="on"><div class="t">What the market now expects</div><div class="v">9 months</div><i style="--w:30%"></i></div>
+    </div>
+    <p class="h-src">Every month saved in design is a month earlier in market.</p>
+  </div>
+  <div class="h-cell c2 e-r rv d2">
+    <span class="h-tag">Risk</span>
+    <h3>First-time-right silicon is now the exception</h3>
+    <div class="h-risk">
+      <div class="bars">
+        <div class="norm">~30% norm</div>
+        <div class="b" style="--h:94%"><b>33%</b><i></i></div>
+        <div class="b" style="--h:69%"><b>24%</b><i></i></div>
+        <div class="b" style="--h:40%"><b>14%</b><i></i></div>
+        <div class="b warn" style="--h:14%"><b>5%</b><i></i></div>
+      </div>
+      <div class="x"><span>2016</span><span>2022</span><span>2024</span><span>2026</span></div>
+    </div>
+    <p class="h-src">IC/ASIC projects with first-silicon success. Wilson Research Group functional verification studies.</p>
+  </div>
+</div>
+</section>
+
+<!-- 05 why baya -->
+<section class="h-sec h-light h-why" id="why">
+<div class="h-why-track">
+<div class="h-g h-why-stage">
+  <div class="h-lab rv"><span class="h-eb">Why Baya</span></div>
+  <div class="h-head">
+    <h2 class="rv d1">One focus: connectivity.<br><span class="grad">End to end.</span></h2>
+  </div>
+  <div class="h-why-art h-br">
+    <canvas width="1440" height="810" aria-hidden="true" data-img="assets/img/chip-assembly-sequence/" data-n="74" data-stops="0,37,54,73"></canvas>
+  </div>
+  <ol class="h-steps">
+    <li class="on">
+      <span class="k" aria-hidden="true">01</span>
+      <img src="assets/img/silicon-dies-fabric-mesh.webp" alt="Two bare dies side by side, each carrying its on-die fabric mesh" width="1280" height="720" loading="lazy" decoding="async">
+      <div class="tx"><span class="ic">{{ico:0}}</span><h3>End-to-end connectivity</h3><p>WeaverPro software and WeaveIP system IP on one platform, for any scale, protocol and topology.</p></div>
+    </li>
+    <li>
+      <span class="k" aria-hidden="true">02</span>
+      <img src="assets/img/chip-package-assembly.webp" alt="Compute dies and memory stacks coming together on the package substrate" width="1280" height="720" loading="lazy" decoding="async">
+      <div class="tx"><span class="ic">{{ico:1}}</span><h3>Fastest time to market</h3><p>Software-driven design and AI-first integration, with WeaveIP delivered as a hardened fabric solution.</p></div>
+    </li>
+    <li>
+      <span class="k" aria-hidden="true">03</span>
+      <img src="assets/img/chip-package-sealed.webp" alt="The finished chip package with its lid frame in place" width="1280" height="720" loading="lazy" decoding="async">
+      <div class="tx"><span class="ic">{{ico:2}}</span><h3>Best-in-class PPA</h3><p>Fabric optimized for your workload, floorplan and protocols, then hardened for your node.</p></div>
+    </li>
+    <li>
+      <span class="k" aria-hidden="true">04</span>
+      <img src="assets/img/chip-package-on-system-board.webp" alt="The chip package seated on a system board" width="1280" height="720" loading="lazy" decoding="async">
+      <div class="tx"><span class="ic">{{ico:3}}</span><h3>Reduced risk</h3><p>Proven in multiple tape-outs and test chips, and emulated with every customer design. Correct by construction and deadlock-free.</p></div>
+    </li>
+  </ol>
+</div>
+</div>
+</section>
+
+<!-- 06 products -->
+<section class="h-sec h-prods" id="products">
+<div class="h-g">
+  <div class="h-lab rv"><span class="h-eb">Two pillars, one platform</span></div>
+  <div class="h-head">
+    <h2 class="rv d1">WeaveIP for the best PPA.<br><span class="grad">WeaverPro for the fastest TTM.</span></h2>
+    <p class="h-lead rv d2">Silicon-proven fabric IP optimized for your workload, floorplan and node. AI-first software that takes you from spec to verified SoC in a fraction of the time. Use either, or both together.</p>
+  </div>
+  <div class="h-head-cta rv"><a class="btn btn-ghost" href="products.html">All products</a></div>
+
+  <div class="h-pv" data-hpv>
+    <div class="h-pv-nav">
+      <div class="h-pv-grp">
+        <img src="assets/img/weaveip.webp" alt="WeaveIP" width="700" height="150" loading="lazy">
+        <span class="h-tag on">Best PPA</span>
+        <p>66% higher performance · 33% lower area · soft or hardened</p>
+      </div>
+      <div class="h-pv-tabs" role="tablist" aria-label="WeaveIP products">
+        <button role="tab" id="hpt-calico" aria-controls="hpp-calico" aria-selected="true"><img src="assets/img/ic-calico.webp" alt="" width="178" height="118" loading="lazy"><span><b>Calico</b></span></button>
+        <button role="tab" id="hpt-cashmere" aria-controls="hpp-cashmere" aria-selected="false" tabindex="-1"><img src="assets/img/ic-cashmere.webp" alt="" width="178" height="118" loading="lazy"><span><b>Cashmere</b></span></button>
+        <button role="tab" id="hpt-chiffon-ai" aria-controls="hpp-chiffon-ai" aria-selected="false" tabindex="-1"><img src="assets/img/ic-chiffon.webp" alt="" width="178" height="118" loading="lazy"><span><b>Chiffon</b>-AI</span></button>
+        <button role="tab" id="hpt-neurascale" aria-controls="hpp-neurascale" aria-selected="false" tabindex="-1"><img src="assets/img/ic-neurascale.webp" alt="" width="178" height="118" loading="lazy"><span><b>Neura</b>Scale</span></button>
+        <button role="tab" id="hpt-d2d-ip" aria-controls="hpp-d2d-ip" aria-selected="false" tabindex="-1"><img src="assets/img/ic-d2d.webp" alt="" width="178" height="118" loading="lazy"><span><b>D2D</b> IP</span></button>
+        <button role="tab" id="hpt-hardened" aria-controls="hpp-hardened" aria-selected="false" tabindex="-1"><img src="assets/img/ic-ppi.webp" alt="" width="178" height="118" loading="lazy"><span><b>Hardened</b> Fabric</span></button>
+      </div>
+      <div class="h-pv-grp">
+        <img src="assets/img/weaverpro.webp" alt="WeaverPro" width="700" height="117" loading="lazy">
+        <span class="h-tag on">Fastest TTM</span>
+        <p>Spec to verified SoC · minutes per iteration · three design steps</p>
+      </div>
+      <div class="h-pv-tabs" role="tablist" aria-label="WeaverPro products">
+        <button role="tab" id="hpt-cachestudio" aria-controls="hpp-cachestudio" aria-selected="false" tabindex="-1"><img src="assets/img/ic-cache.webp" alt="" width="178" height="118" loading="lazy"><span><b>Cache</b>Studio</span></button>
+        <button role="tab" id="hpt-fabricstudio" aria-controls="hpp-fabricstudio" aria-selected="false" tabindex="-1"><img src="assets/img/ic-fabric.webp" alt="" width="178" height="118" loading="lazy"><span><b>Fabric</b>Studio</span></button>
+        <button role="tab" id="hpt-systemstudio" aria-controls="hpp-systemstudio" aria-selected="false" tabindex="-1"><img src="assets/img/ic-system.webp" alt="" width="178" height="118" loading="lazy"><span><b>System</b>Studio</span></button>
+      </div>
+    </div>
+    <div class="h-pv-stage h-br">
+      <div class="h-prod on" id="hpp-calico" data-tab="hpt-calico"><a href="products.html#calico">
+        <div class="h-prod-art">{{emblem:calico}}</div>
+        <div class="h-prod-tx"><span class="lockup"><img src="assets/img/ic-calico.webp" alt="" width="178" height="118" loading="lazy"><span class="nm"><b>Calico</b></span></span><p>High-bandwidth SoC backbone.</p><span class="link">Explore</span></div>
+      </a></div>
+      <div class="h-prod" id="hpp-cashmere" data-tab="hpt-cashmere"><a href="products.html#cashmere">
+        <div class="h-prod-art">{{emblem:cashmere}}</div>
+        <div class="h-prod-tx"><span class="lockup"><img src="assets/img/ic-cashmere.webp" alt="" width="178" height="118" loading="lazy"><span class="nm"><b>Cashmere</b></span></span><p>Multi-level coherency at scale.</p><span class="link">Explore</span></div>
+      </a></div>
+      <div class="h-prod" id="hpp-chiffon-ai" data-tab="hpt-chiffon-ai"><a href="products.html#chiffon-ai">
+        <div class="h-prod-art">{{emblem:chiffon-ai}}</div>
+        <div class="h-prod-tx"><span class="lockup"><img src="assets/img/ic-chiffon.webp" alt="" width="178" height="118" loading="lazy"><span class="nm"><b>Chiffon</b><span>-AI</span></span></span><p>Your protocol, AI multicast built in.</p><span class="link">Explore</span></div>
+      </a></div>
+      <div class="h-prod" id="hpp-neurascale" data-tab="hpt-neurascale"><a href="products.html#neurascale">
+        <div class="h-prod-art">{{emblem:neurascale}}</div>
+        <div class="h-prod-tx"><span class="lockup"><img src="assets/img/ic-neurascale.webp" alt="" width="178" height="118" loading="lazy"><span class="nm"><b>Neura</b><span>Scale</span></span></span><p>Non-blocking AI switching.</p><span class="link">Explore</span></div>
+      </a></div>
+      <div class="h-prod" id="hpp-d2d-ip" data-tab="hpt-d2d-ip"><a href="products.html#d2d-ip">
+        <div class="h-prod-art">{{emblem:d2d-ip}}</div>
+        <div class="h-prod-tx"><span class="lockup"><img src="assets/img/ic-d2d.webp" alt="" width="178" height="118" loading="lazy"><span class="nm"><b>D2D</b><span> IP</span></span></span><p>Every protocol over one UCIe link.</p><span class="link">Explore</span></div>
+      </a></div>
+      <div class="h-prod" id="hpp-hardened" data-tab="hpt-hardened"><a href="products.html#hardened">
+        <div class="h-prod-art">{{emblem:hardened}}</div>
+        <div class="h-prod-tx"><span class="lockup"><img src="assets/img/ic-ppi.webp" alt="" width="178" height="118" loading="lazy"><span class="nm"><b>Hardened</b><span> Fabric</span></span></span><p>Hardened in your node and flow.</p><span class="link">Explore</span></div>
+      </a></div>
+      <div class="h-prod" id="hpp-cachestudio" data-tab="hpt-cachestudio"><a href="products.html#cachestudio">
+        <div class="h-prod-art">{{emblem:cachestudio}}</div>
+        <div class="h-prod-tx"><span class="lockup"><img src="assets/img/ic-cache.webp" alt="" width="178" height="118" loading="lazy"><span class="nm"><b>Cache</b><span>Studio</span></span></span><p>Cache architecture from real workloads.</p><span class="link">Explore</span></div>
+      </a></div>
+      <div class="h-prod" id="hpp-fabricstudio" data-tab="hpt-fabricstudio"><a href="products.html#fabricstudio">
+        <div class="h-prod-art">{{emblem:fabricstudio}}</div>
+        <div class="h-prod-tx"><span class="lockup"><img src="assets/img/ic-fabric.webp" alt="" width="178" height="118" loading="lazy"><span class="nm"><b>Fabric</b><span>Studio</span></span></span><p>Spec to WeaveIP, deadlock-free.</p><span class="link">Explore</span></div>
+      </a></div>
+      <div class="h-prod" id="hpp-systemstudio" data-tab="hpt-systemstudio"><a href="products.html#systemstudio">
+        <div class="h-prod-art">{{emblem:systemstudio}}</div>
+        <div class="h-prod-tx"><span class="lockup"><img src="assets/img/ic-system.webp" alt="" width="178" height="118" loading="lazy"><span class="nm"><b>System</b><span>Studio</span></span></span><p>Specs to a verified SoC at AI speed.</p><span class="link">Explore</span></div>
+      </a></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 07 neurascale -->
+<section class="h-sec h-ns">
+<div class="h-g">
+  <a href="products.html#neurascale" class="h-ns-row rv">
+    <div class="h-ns-art h-br">{{emblem:ns}}</div>
+    <div class="h-ns-tx">
+      <span class="lockup md"><img src="assets/img/ic-neurascale.webp" alt="" width="178" height="118" loading="lazy"><span class="nm"><b>Neura</b><span>Scale</span></span></span>
+      <h2>From 100 Tb/s<br>to 1.6 Pb/s. <span class="grad">Just add chiplets.</span></h2>
+      <p>Non-blocking switching that scales linearly: 1, 2, 4, then 16 chiplets, each built from three hardened tile types connected by abutment.</p>
+      <span class="link">See it scale</span>
+    </div>
+  </a>
+</div>
+</section>
+
+<!-- 08 markets -->
+<section class="h-sec h-light h-mk">
+<div class="h-g">
+  <div class="h-lab rv"><span class="h-eb">Markets</span></div>
+  <div class="h-head">
+    <h2 class="rv d1">Datacenter to edge,<br><span class="grad">one fabric foundation.</span></h2>
+    <p class="h-lead rv d2">The same silicon-proven transport scales from the lowest-power edge SoC to rack-scale AI switching.</p>
+    <div class="h-ctas rv d3"><a class="btn btn-ghost" href="markets.html">All markets</a></div>
+  </div>
+  <div class="h-mk-art">
+    <img src="assets/img/chip-exploded-stack-light.webp" alt="Exploded view of a chip package: memory, compute dies with their fabric mesh, and the interposer, stacked above the substrate" width="1920" height="1080" loading="lazy" decoding="async">
+  </div>
+  <div class="h-rows">
+    <a href="markets.html#data-center" class="h-row rv"><span class="k" aria-hidden="true">01</span><span class="ic">{{ico:4}}</span><h3>Data Center</h3><p>Scale-up, scale-out and high-radix switching.</p><span class="go" aria-hidden="true">{{arrow}}</span></a>
+    <a href="markets.html#ai-acceleration" class="h-row rv"><span class="k" aria-hidden="true">02</span><span class="ic">{{ico:5}}</span><h3>AI Acceleration</h3><p>Keep accelerators fed at any scale.</p><span class="go" aria-hidden="true">{{arrow}}</span></a>
+    <a href="markets.html#infrastructure" class="h-row rv"><span class="k" aria-hidden="true">03</span><span class="ic">{{ico:6}}</span><h3>Infrastructure</h3><p>Networking, 5G and packet processing.</p><span class="go" aria-hidden="true">{{arrow}}</span></a>
+    <a href="markets.html#automotive" class="h-row rv"><span class="k" aria-hidden="true">04</span><span class="ic">{{ico:7}}</span><h3>Automotive &amp; Physical AI</h3><p>Zonal compute, robotics and functional safety.</p><span class="go" aria-hidden="true">{{arrow}}</span></a>
+    <a href="markets.html#iot" class="h-row rv"><span class="k" aria-hidden="true">05</span><span class="ic">{{ico:8}}</span><h3>IoT &amp; Edge</h3><p>Lowest power and area for intelligent devices.</p><span class="go" aria-hidden="true">{{arrow}}</span></a>
+  </div>
+</div>
+</section>
+
+<!-- 09 news -->
+<section class="h-sec h-light h-news">
+<div class="h-g">
+  <div class="h-lab rv"><span class="h-eb">Latest</span></div>
+  <div class="h-head">
+    <h2 class="rv d1">What's new at Baya.</h2>
+  </div>
+  <div class="h-head-cta rv"><a class="link" href="news.html">All news</a></div>
+  <a class="h-ann rv d0" href="https://bayasystems.com/press-releases/baya-systems-joins-rapidus-core-2nm/">
+<div class="cv">{{cover:0}}</div>
+<h3>Baya Systems joins Rapidus CORE, bringing interconnect expertise to the 2 nm foundry ecosystem</h3>
+<span class="date">December 8, 2026</span>
+</a>
+  <a class="h-ann rv d1" href="https://bayasystems.com/podcasts/episode-16-building-sovereign-ai/">
+<div class="cv">{{cover:1}}</div>
+<h3>Building Sovereign AI: Japan's next chapter in compute and semiconductor innovation</h3>
+<span class="date">December 3, 2026</span>
+</a>
+  <a class="h-ann rv d2" href="news.html#awards">
+<div class="cv">{{cover:2}}</div>
+<h3>Start-up of the Year, Electronics Weekly Elektra Awards 2026</h3>
+<span class="date">2026</span>
+</a>
+</div>
+</section>
+
+<!-- 10 partners + awards -->
+<section class="h-sec h-light h-part">
+<div class="h-g">
+  <div class="h-lab rv"><span class="h-eb">Partner ecosystem</span></div>
+  <div class="h-head">
+    <h2 class="rv d1">Built on open standards,<br>with an ecosystem behind it.</h2>
+  </div>
+  <div class="h-logos rv">
+    <div><div class="lg"><img src="assets/img/lg-arm.webp" alt="Arm" width="523" height="160" loading="lazy" style="height:30px"></div><small>Ecosystem</small></div>
+    <div><div class="lg"><img src="assets/img/lg-intel.webp" alt="Intel" width="412" height="160" loading="lazy" style="height:34px"></div><small>Ecosystem</small></div>
+    <div><div class="lg"><img src="assets/img/lg-synopsys.webp" alt="Synopsys" width="695" height="152" loading="lazy" style="height:22px"></div><small>EDA &amp; IP</small></div>
+    <div><div class="lg"><span class="wm">Andes</span></div><small>RISC-V</small></div>
+    <div><div class="lg"><span class="wm">Semidynamics</span></div><small>RISC-V</small></div>
+    <div><div class="lg"><span class="wm">Openchip</span></div><small>Compute</small></div>
+    <div><div class="lg"><span class="wm">Aion Silicon</span></div><small>Design services</small></div>
+    <div><div class="lg"><img src="assets/img/lg-adoresys.webp" alt="AdoreSys" width="979" height="102" loading="lazy" style="height:15px"></div><small>China &amp; APAC</small></div>
+    <div><div class="lg"><span class="wm">Rapidus CORE</span></div><small>2 nm ecosystem</small></div>
+    <div><div class="lg"><span class="wm">Accellera</span></div><small>Standards</small></div>
+    <div><div class="lg"><span class="wm">UCIe Consortium</span></div><small>Chiplets</small></div>
+    <div><div class="lg"><span class="wm">UALink Consortium</span></div><small>Scale-up</small></div>
+  </div>
+  <div class="h-awards marquee-wrap">
+    <div class="marquee">
+      <div class="h-aw">{{award:0}}<div><b>Electronics Weekly Elektra Awards</b><span>Start-up of the Year, 2026</span></div></div>
+      <div class="h-aw">{{award:1}}<div><b>Embedded Computing Design</b><span>Most Innovative People in Embedded, 2026</span></div></div>
+      <div class="h-aw">{{award:2}}<div><b>EPDT</b><span>Product of the Year, 2025</span></div></div>
+      <div class="h-aw">{{award:3}}<div><b>Frost &amp; Sullivan</b><span>Innovation Award, Interconnect IP, 2025</span></div></div>
+      <div class="h-aw">{{award:4}}<div><b>Andes Technology</b><span>Partner of the Year, 2025</span></div></div>
+      <div class="h-aw">{{award:5}}<div><b>EE Times Silicon 100</b><span>Startups to watch, 2025</span></div></div>
+      <div class="h-aw">{{award:6}}<div><b>SBT</b><span>Top AI/ML startups to bet on, 2026</span></div></div>
+      <div class="h-aw">{{award:7}}<div><b>TÜV Rheinland</b><span>ISO 9001:2015 certified</span></div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 11 final cta -->
+<section class="h-sec h-cta">
+<div class="h-g">
+  <div class="h-cta-art">
+    <img src="assets/img/chip-package-dark.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+  </div>
+  <div class="h-cta-copy">
+    <h2 class="rv">Fastest TTM. Best PPA. <span class="grad">Reduced risk.</span></h2>
+    <p class="h-lead rv d1">WeaverPro + WeaveIP: the connectivity platform for every system, at every design step. Tell us what you're building.</p>
+    <div class="h-ctas rv d2">
+      <a href="contact.html" class="btn btn-primary">Talk to an expert{{arrow}}</a>
+      <a href="technology.html" class="btn btn-ghost">Explore the technology</a>
+    </div>
+  </div>
+</div>
+</section>
