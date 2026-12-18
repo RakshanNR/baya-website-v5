@@ -1,0 +1,42 @@
+{
+ "index": {
+  "title": "Baya Systems | The Connectivity Platform for Every Silicon",
+  "desc": "Baya Systems: WeaveIP system IP and WeaverPro system software. The connectivity platform for every silicon, from concept to design to deployment."
+ },
+ "technology": {
+  "title": "Technology: Unified Fabric | Baya Systems",
+  "desc": "Software-defined unified fabric technology: one transport for coherent, non-coherent and custom protocols, scaling to 256 chiplets with best-in-class PPA."
+ },
+ "products": {
+  "title": "Products: WeaveIP and WeaverPro | Baya Systems",
+  "desc": "WeaveIP system IP (Calico, Cashmere, Chiffon-AI, NeuraScale, D2D IP, hardened fabric solution) and WeaverPro system software (FabricStudio, CacheStudio, SystemStudio)."
+ },
+ "markets": {
+  "title": "Markets | Baya Systems",
+  "desc": "Baya Systems fabric IP and design software for data center, AI acceleration, infrastructure, automotive and physical AI, and IoT."
+ },
+ "resources": {
+  "title": "Resources | Baya Systems",
+  "desc": "Blogs, white papers, webinars, videos, podcasts and a glossary on SoC and chiplet data movement."
+ },
+ "news": {
+  "title": "News | Baya Systems",
+  "desc": "Baya Systems press releases, media coverage, newsletters, events and awards."
+ },
+ "company": {
+  "title": "Company | Baya Systems",
+  "desc": "About Baya Systems: mission, leadership, board, investors, partners, careers, offices and quality."
+ },
+ "careers": {
+  "title": "Careers | Baya Systems",
+  "desc": "Careers at Baya Systems: build the connectivity platform for intelligent compute in Santa Clara, Austin, Cambridge and Bengaluru."
+ },
+ "customer-support": {
+  "title": "Customer Support | Baya Systems",
+  "desc": "Baya Systems customer support portal, tickets and documentation."
+ },
+ "contact": {
+  "title": "Contact | Baya Systems",
+  "desc": "Contact Baya Systems for product inquiries, partnerships, sales, press and support."
+ }
+}

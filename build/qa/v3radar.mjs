@@ -1,0 +1,12 @@
+import { createRequire } from 'module';
+const require = createRequire(process.env.HOME + '/DevSandbox/Tools/screenshot/');
+const { chromium } = require('playwright-core');
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+await p.goto('file://' + process.env.HOME + '/DevSandbox/Projects/Baya Systems 4.0/WordPress/.tmp/why-baya/index.html');
+await p.waitForTimeout(2500);
+await p.screenshot({ path: 'qa/shots/2026-12-18/v3-radar-default.png', fullPage: true });
+const hits = await p.$$('.bradar-hit'); console.log('hits', hits.length);
+await hits[0].click({ force: true }); await p.waitForTimeout(1500);
+await p.screenshot({ path: 'qa/shots/2026-12-18/v3-radar-corner.png', fullPage: true });
+await b.close();
