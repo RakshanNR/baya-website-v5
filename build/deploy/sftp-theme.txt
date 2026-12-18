@@ -1,0 +1,4 @@
+cd wp-content/themes
+put -r "/Users/rakshan/DevSandbox/Projects/Baya Systems 4.0/WordPress/site-v5/wp-content/themes/baya-systems"
+ls -l baya-systems/inc
+bye

@@ -1,0 +1,150 @@
+/* v5 changes on top of the zip baseline (17 Dec 2026). Empty = the zip exactly. */
+
+/* fix (17 Dec audit): the logo sat 1 px right of the page content edge at every width (the frame's 1 px left hairline); pull it back */
+.nav .nav-logo{padding-left:calc(var(--in) - 1px)}
+
+/* fix (17 Dec audit, user): home hero WeaveIP | WeaverPro row.
+   1. Equal wordmark size: at the zip's equal 24 px box heights WeaverPro's letters were 2.3% taller (cap 17.85 vs 17.44 px); 23.5 px matches them.
+   2. The mono labels sat 6.7 px above the wordmark baseline (label baseline at 15.2 of the 24 px logo box; the logo baseline is at 21.9);
+      they now sit on the logo baseline.
+   3. Under 640 px the row wrapped and left the divider orphaned at the end of line 1: logos and labels become a two-column grid
+      (logos on the content edge, labels on one shared left edge, even 16 px row gap) and the divider leaves. */
+.hero-brands img[src$="weaverpro.webp"]{height:23.5px}
+.hero-brands small{transform:translateY(4.9px)}   /* 18 Dec: 4.9 for the 13 px Manrope Caption (6.7 was for 11 px mono; measured 1.8 px low after the type change) */
+@media (max-width:640px){
+  .hero-brands{display:grid;grid-template-columns:auto auto;align-items:center;gap:16px 24px}   /* auto tracks: start on Home, centred by the inline justify-content on Products */
+  .hero-brands .sep{display:none}
+  .hero-brands small{text-align:left}   /* labels share one left edge in the centred Products hero too */
+}
+
+/* change 4 (17 Dec, user): footer Recognition row = the real award logos (56 px tiles; class recog-item, not .award, which the zip uses on Company) with the zip's chip text as caption.
+   Same rule above and spacing as the zip's .recog; the tag stays on the left at desktop, above the logos below 1200. */
+.recog.awards{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px 24px}
+.recog.awards .tag{margin:0}
+/* 18 Dec (audit E1): 7 awards now (SBT, Andes added): 4 + 3 on desktop so the 14 px captions keep 2-3 lines */
+.recog.awards ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px}
+.recog .recog-item{display:flex;align-items:center;gap:12px;min-width:0}
+.recog .recog-item img{flex:none;width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid var(--line2);background:var(--bg2)}
+/* 18 Dec (type round): award captions are sentence text -> Label (Manrope 500, 14, 1.5); was JetBrains Mono 12 */
+.recog .recog-item span{font-family:var(--b);font-weight:500;font-size:14px;line-height:1.5;color:#bcd3ff;min-width:0}
+@media (max-width:1199px){.recog.awards{grid-template-columns:minmax(0,1fr)}.recog.awards ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.recog.awards ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.recog .recog-item{gap:10px}.recog .recog-item img{width:48px;height:48px;border-radius:8px}}
+
+/* fix (17 Dec audit): Technology "Same SoC" meter. Under ~540 px the 2-column cells (85-125 px of text room) were narrower than the
+   30 px words "Repeated" / "Duplicated" (~165 px): the words ran out of their cells and, at 360, 20 px past the screen (sideways scroll).
+   One meter per row there; the zip's dividers stay (bottom rule between rows, no side rule). */
+@media (max-width:540px){.unify-meter{grid-template-columns:1fr}.unify-meter>div{border-right:0}.unify-meter>div:last-child{border-bottom:0}}
+
+/* fix (17 Dec audit): KPI strips (.kpis on Home/Technology/Markets..., .pstats on Products) centred each cell's content vertically,
+   so a cell with a one-line caption dropped its number 9-12 px below its neighbours with two-line captions (e.g. Products >
+   CacheStudio at 1024: "Minutes"/"MOESI" vs "Millions"/"D2D"). Numbers now share one top line; captions hang below. */
+.kpis>div,.pstats>div{justify-content:flex-start}
+
+/* fix (17 Dec audit): sticky section sub-nav (Technology, Products, Markets, Resources, News, Company). The zip pinned it at 64 px
+   for its 64 px header; the v5 header is 72 px above 600, so the sub-nav slid 9 px under the glass header. It now pins to the
+   header's bottom edge (its top rule lies on the header's rule). Under 600 its label sat at 16 px, 4 px off the 20 px content edge. */
+.subnav{top:var(--nav-h)}
+@media (max-width:600px){.subnav-in{padding:0 20px}}
+/* same cause: anchor jumps kept the zip's 136 px offset (64 header + 54 sub-nav + 18 air); with the 72 px header the air shrank to 10 */
+section[id],div[id]{scroll-margin-top:calc(var(--nav-h) + 72px)}
+
+/* fix (17 Dec audit): 2-column fallbacks of the stat strips (.stats / .kpis under 1080, .pstats under 980) kept every cell's
+   divider, so the right column's side rule and the last row's bottom rule sat on the card/strip border: doubled 2 px lines
+   (Home, Products, Careers KPI strips; Technology and Company stat cards; Products stat cards). Drop the outer ones; an odd last
+   cell (Technology's 5th stat) spans the row instead of leaving an empty half cell. */
+@media (max-width:1080px){
+  .stats>div:nth-child(2n),.kpis>div:nth-child(2n){border-right:0}
+  .stats>div:last-child,.kpis>div:last-child,.stats>div:nth-last-child(2):nth-child(odd),.kpis>div:nth-last-child(2):nth-child(odd){border-bottom:0}
+  .stats>div:last-child:nth-child(odd),.kpis>div:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media (max-width:980px){
+  .pstats>div:nth-child(2n){border-right:0}
+  .pstats>div:last-child,.pstats>div:nth-last-child(2):nth-child(odd){border-bottom:0}
+  .pstats>div:last-child:nth-child(odd){grid-column:1/-1}
+}
+
+/* fix (17 Dec audit): footer legal links. Each link carried an 18 px left margin, so once the row wraps (under ~1000 px) the first
+   link sat 18 px in from the content edge and wrapped words fell back to the edge. Same 18 px spacing, as a wrapping flex gap. */
+.foot-b>span:last-child{display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot-b a{margin-left:0}
+
+/* ===================== 18 Dec 2026 round (user decisions on the 17 Dec audit) ===================== */
+
+/* E4: header right edge. The CTA cell ended at the frame line, 48 px (at 1440) past the content's right edge, while the logo sits on
+   the content's left edge. The CTA cell now ends on the content's right edge: the frame keeps the same inset strip on both sides
+   (var(--in) = the distance from the frame line to the content edge at every width), so the header mirrors the content. */
+@media (min-width:601px){.nav .nav-cta{margin-right:calc(var(--in) - 1px)}}   /* -1: the frame's 1 px right hairline */
+/* the in-sheet mobile CTA stays a button (Button row), not an H4 menu row */
+@media (max-width:980px){.nav .menu>li.nav-m-cta>a{font:600 15px/1.2 var(--b);letter-spacing:0}}
+
+/* E3: footer logo = our no-tagline white logo, same height as the header's (32 px), on the footer's content edge */
+.foot .brand img.foot-logo{height:32px;width:auto;margin-bottom:18px}
+
+/* E5: Home "Risk" bars. brand.py risk_labels() put each value label inside its bar; it sits just above the bar top, so bars are
+   their true data heights and the dashed "~30% norm" line (86% = 30/33 of the 33% bar) runs under "33%", not through it.
+   20 px more room above the plot keeps the tallest label inside the card. */
+.vbar i{position:relative}
+.vbar i b{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:4px;white-space:nowrap;text-align:center;font-style:normal}   /* <i> would make it italic */
+/* the dashed rule is .norm's top border, and .norm's BOTTOM sat at 86%: with its text box under it, the rule drew ~20 px above 86%
+   (zip too). Zero height puts the rule exactly at 86% (30 of 33); the "~30% norm" text hangs just under it on the right. */
+.vbars .norm{height:0;line-height:1;padding-top:4px}
+.riskv .vbars{margin-top:42px}
+
+/* E7: Products > CacheStudio hierarchy table. In the 1024 card the values ("256 MB", "61 ns") wrapped onto two lines and the
+   420 px min-width made the table scroll sideways inside its card. Values never wrap now; padding drops from 22 to 12 px and the
+   BW bar column flexes (min 56 px), so the table fits its card at every width without sideways scroll. */
+#cachestudio .spec{min-width:0!important}
+#cachestudio .spec th,#cachestudio .spec td{white-space:nowrap;padding:13px 12px}
+#cachestudio .spec th:first-child,#cachestudio .spec td:first-child{padding-left:0}
+#cachestudio .spec th:last-child,#cachestudio .spec td:last-child{padding-right:0;width:100%;min-width:56px!important}
+/* 600-1199 (1024: the table shares the row with the copy) the level chips may break onto two lines ("MEM-SIDE / $") and cells
+   tighten to 8 px; values never wrap. Under 600 five columns with 13 px caption heads ("LATENCY") need ~310 px against 270, so the
+   table keeps the zip's in-card sideways scroll there (values still on one line; the page itself never scrolls sideways). */
+@media (max-width:1199px){
+  #cachestudio .spec th,#cachestudio .spec td{padding:12px 8px}
+  #cachestudio .spec td:last-child{min-width:40px!important}
+  #cachestudio .spec td:first-child,#cachestudio .spec .chip{white-space:normal}
+  #cachestudio .spec .chip{padding:4px 10px}
+}
+
+/* 18 Dec (user, screenshot): Products sub-nav capsules with a product logo (WeaveIP, WeaverPro). The zip's global img{max-width:100%}
+   makes the logo count as 0 px wide when the capsule sizes itself, so the capsule came out 23 px too narrow and the logo + wordmark ran
+   10 px past its right edge (the "o" on the border) at every width. Logo keeps its own width; capsules never shrink in the scrolling
+   row; equal 13 px padding left and right, contents centred vertically. */
+.subnav a{flex:none}
+.subnav a img{max-width:none;flex:none;display:block}
+/* 18 Dec (type round): with the Nav row at 15 px (was 13.5) the seven menu items need 699 px; between 981 and ~1040 the menu cell had
+   645-680 px. There, item padding 8 -> 4 px and the menu cell's inner padding 20 -> 8 px; the type stays 15 px (measured: fits from 981). */
+@media (min-width:981px) and (max-width:1099px){.nav .menu>li>a{padding-inline:4px}.nav .nav-menu{padding-inline:8px}}
+
+/* change 13 (18 Dec, user): split section head — heading left, lead + CTA right, bottoms aligned; stacks under 981 */
+.split-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end}
+.split-head .eyebrow{margin-bottom:20px}
+.split-head .sh-r .lead{margin-top:0;max-width:520px}
+.split-head .sh-r .btn{margin-top:24px}
+@media (max-width:980px){.split-head{grid-template-columns:1fr;gap:20px}}
+
+/* change 15 (18 Dec 2026, user): the radar's v3 "isolate" interaction, in the 4.0 look (radar/baya-radar.js). Corner bubbles are
+   hairline rings in the alternatives' grey; the open metric is blue (spoke, bubble, axis label) with a flat 8% blue tint on its
+   slice. No glow. The hit circle is >= 24 px on screen at every width (the SVG scales ~0.5 on phones, so r grows there). */
+.c-radar .c-radar-wedge{fill:rgba(0,134,255,.08);stroke:none}
+.c-radar .c-radar-spoke.is-sel{stroke:#0086FF}
+.c-radar .c-radar-axis{cursor:pointer}
+.c-radar .c-radar-corner{cursor:pointer;outline:none}
+.c-radar .c-radar-hit{fill:transparent;stroke:none}
+.c-radar .c-radar-bubble{fill:var(--rk-bg);stroke:var(--rk-alt);stroke-width:1.5;vector-effect:non-scaling-stroke;transition:fill .2s,stroke .2s}
+.c-radar .c-radar-corner:hover .c-radar-bubble{stroke:#fff}
+.c-radar .c-radar-corner.is-sel .c-radar-bubble{fill:#0086FF;stroke:#0086FF}
+.c-radar .c-radar-focus{fill:none;stroke:#0086FF;stroke-width:2;vector-effect:non-scaling-stroke;opacity:0}
+.c-radar .c-radar-corner:focus-visible .c-radar-focus{opacity:1}
+@media (max-width:809px){.c-radar .c-radar-hit{r:30px}.c-radar .c-radar-bubble{r:9px}.c-radar .c-radar-focus{r:18px}}
+.c-radar .c-radar-row[role=button]{cursor:pointer}
+.c-radar .c-radar-row[role=button]:hover .c-radar-row-name{color:#0086FF}
+.c-radar .c-radar-row[role=button]:focus-visible{outline:2px solid #0086FF;outline-offset:2px}
+.c-radar .c-radar-co{display:flex;align-items:center;gap:.625rem}
+.c-radar .c-radar-mdesc{margin:.5rem 0 .25rem;font-family:var(--b);font-weight:500;font-size:14px;line-height:1.5;color:var(--rk-body)}
+.c-radar .c-radar-back{display:block;align-self:flex-start;margin-top:1rem;padding:0;border:0;background:none;color:#0086FF;cursor:pointer;
+  font-family:var(--b);font-weight:600;font-size:15px;line-height:1.2;min-height:24px}
+.c-radar .c-radar-back:hover{text-decoration:underline;text-underline-offset:3px}
+.c-radar .c-radar-back:focus-visible{outline:2px solid #0086FF;outline-offset:2px}
+.c-radar [hidden]{display:none!important}

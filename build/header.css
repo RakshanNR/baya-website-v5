@@ -1,0 +1,114 @@
+/* Header r3 (user, 17 Dec 2026): the header is a row of floorplan cells (logo | menu | CTA) on the page frame, with hairlines
+   between them registered to the six page columns (like The Decimal Capital). See-through carbon with blur from the top.
+   Contact us is its own CTA cell. Dropdowns follow the Framer BayaNav (glass panel, staggered un-blur, blue dot + slide on hover);
+   Products keeps its logos and emblems. Loaded after baya-v5.css and home.css, so it wins. Markup: brand.py header(). */
+
+:root{--nav-h:72px}
+/* the glass lives on a ::before layer, not on .nav itself: a backdrop-filter on .nav would stop the dropdown panels (its children)
+   from blurring their own backdrop (nested backdrop-filters don't render), as noted in the Framer BayaNav */
+.nav,.nav.scrolled,.nav.open-menu,body[data-page=index] .nav.scrolled,body[data-page=index] .nav.open-menu{
+  background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--line)}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(10,10,11,.55);
+  backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%)}
+
+/* the frame: same width and edges as the page frame (home rounds it to 6 px for exact columns) */
+html body .nav>.wrap.nav-frame{display:grid;align-items:stretch;width:var(--fw);max-width:none;margin-inline:auto;padding:0;
+  height:var(--nav-h);border-left:1px solid var(--line);border-right:1px solid var(--line);
+  grid-template-columns:calc(100% / 6) minmax(0,1fr) calc(100% / 6)}
+.nav.scrolled .wrap.nav-frame{height:var(--nav-h)}
+/* fix (17 Dec audit): the 1/3 logo cell at >=1440 was sized for the old 1840 frame; on the 1280 frame it left the menu 73 px short,
+   so the logo|menu hairline crossed "Technology". The logo cell stays one column (1/6) at every desktop width. */
+.nav-cell{display:flex;align-items:center;min-width:0}
+.nav-cell+.nav-cell{border-left:1px solid var(--line)}
+
+/* logo: text inset from the frame line */
+.nav-logo{padding-inline:var(--in)}
+.nav .logo img{height:32px;width:auto;display:block}
+
+/* menu: right-aligned in its cell, text inset from the CTA line */
+.nav-menu{justify-content:flex-end;padding-inline:var(--in)}
+.nav .menu{gap:0}
+/* 18 Dec (type round): Nav row of the sheet = Manrope 600, 15, line height 1.2 (was 14/1) */
+.nav .menu>li>a,.nav .menu>li>button{font:600 15px/1.2 var(--b);letter-spacing:0;color:rgba(255,255,255,.72);padding:10px 12px;border-radius:var(--r4);background:none}
+.nav .menu>li:last-of-type>a{padding-right:0}
+.nav .menu>li:hover>a,.nav .menu>li.active>a,.nav .menu>li>a:focus-visible{color:#fff;background:none}
+.nav .menu>li.active>a{box-shadow:inset 0 -1px 0 #0086FF}
+.nav-m-cta{display:none}
+
+/* CTA cell: the whole cell is the button */
+/* 18 Dec: Button row = Manrope 600, 15, 1.2, no tracking (was 700 14 / .01em) */
+.nav-cta{justify-content:center;gap:10px;background:#0086FF;color:#fff;font:600 15px/1.2 var(--b);letter-spacing:0;text-decoration:none;transition:background-color .2s}
+.nav-cta svg{width:14px;height:14px;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.nav-cta:hover{background:#0A0A0B;color:#fff}
+.nav-cta:hover svg{transform:translateX(3px)}
+.nav-cta:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+
+/* dropdowns (desktop): Framer BayaNav panel, left-aligned under the item */
+@media (min-width:981px){
+  .nav .mega{top:calc(100% + 18px);left:-16px;transform:translateY(8px);clip-path:inset(0 0 100% 0 round 14px);
+    min-width:248px;padding:24px 28px 20px;gap:4px 40px;border-radius:14px;border:1px solid rgba(255,255,255,.12);
+    background:rgba(18,19,24,.66);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+    box-shadow:0 24px 64px -24px rgba(0,0,0,.7);
+    transition:opacity .2s cubic-bezier(.16,1,.3,1),transform .32s cubic-bezier(.16,1,.3,1),clip-path .32s cubic-bezier(.16,1,.3,1),visibility 0s .32s}
+  .nav .mega:before{top:-20px;height:20px}
+  .nav .menu>li:hover .mega,.nav .menu>li:focus-within .mega{transform:none;clip-path:inset(0 0 0 0 round 14px);transition-delay:0s}
+  .nav .mega.cols2{min-width:640px;left:-120px}
+  /* entries: un-blur and rise in a 30 ms stagger; hover shows the blue data dot and slides the text 14 px */
+  .nav .mega a{position:relative;padding:7px 0;border-radius:0;background:none!important;font:600 15px/1.3 var(--b);color:rgba(255,255,255,.78);
+    opacity:0;filter:blur(6px);transform:translateY(6px);transition:opacity .2s,filter .32s,transform .32s,color .2s}
+  .nav .menu>li:hover .mega a,.nav .menu>li:focus-within .mega a{opacity:1;filter:none;transform:none}
+  .nav .mega a:hover,.nav .mega a:focus-visible{color:#fff;outline:none}
+  .nav .mega a::before{content:"";position:absolute;left:0;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:1px;background:#0086FF;opacity:0;transform:scale(0);transition:opacity .15s,transform .2s cubic-bezier(.16,1,.3,1)}
+  .nav .mega a:hover::before,.nav .mega a:focus-visible::before{opacity:1;transform:none}
+  .nav .mega a>*{transition:transform .2s cubic-bezier(.16,1,.3,1)}
+  .nav .mega a:hover>*,.nav .mega a:focus-visible>*{transform:translateX(14px)}
+  .nav .mega:not(.cols2) small{display:none}                  /* plain links, as in Framer */
+  /* 18 Dec: menu group titles = Caption row (Manrope 700, 13, 1.4, .06em; was 12 / .08em). Dropdown links above = Button/link 600 15 */
+  .nav .mega h6{font:700 13px/1.4 var(--b);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45);padding:4px 0;margin-bottom:8px}
+  .nav .mega h6 a{padding:0;opacity:1;filter:none;transform:none}
+  .nav .mega h6 a::before{display:none}
+  /* Products: keeps its WeaveIP / WeaverPro logos and product emblems */
+  .nav .mega.cols2 a{gap:12px;align-items:center}
+  .nav .mega.cols2 a img{height:22px;width:22px;object-fit:contain}
+  .nav .mega.cols2 h6 a img{width:auto}
+  /* 18 Dec: descriptions = Label row (14, 1.5); nothing under 13 px */
+  .nav .mega.cols2 small{font:500 14px/1.5 var(--b);color:rgba(255,255,255,.52)}
+  .nav .mega .feature{border-radius:8px}
+}
+@media (min-width:981px){
+  .nav .mega a:nth-child(1){transition-delay:60ms}.nav .mega a:nth-child(2){transition-delay:90ms}.nav .mega a:nth-child(3){transition-delay:120ms}
+  .nav .mega a:nth-child(4){transition-delay:150ms}.nav .mega a:nth-child(5){transition-delay:180ms}.nav .mega a:nth-child(6){transition-delay:210ms}
+  .nav .mega a:nth-child(7){transition-delay:240ms}.nav .mega a:nth-child(8){transition-delay:270ms}.nav .mega a:nth-child(n+9){transition-delay:300ms}
+  .nav .mega a:hover,.nav .mega a:focus-visible{transition-delay:0s}
+}
+
+/* 981–1199: tighter menu so seven items fit between the logo and CTA cells */
+@media (min-width:981px) and (max-width:1199px){
+  .nav .menu>li>a{padding-inline:8px}   /* 18 Dec: keeps the Nav 15 px (was 13.5); fit measured 981-1199 */
+  .nav-logo,.nav-menu{padding-inline:20px}
+  html body .nav>.wrap.nav-frame{grid-template-columns:auto minmax(0,1fr) calc(100% / 6)}
+}
+
+/* tablet and phone: logo cell | burger cell | CTA cell (CTA cell leaves under 600; the sheet carries it) */
+@media (max-width:980px){
+  html body .nav>.wrap.nav-frame{grid-template-columns:minmax(0,1fr) auto auto}
+  .nav-menu{padding:0;justify-content:center;border-left:1px solid var(--line)}
+  .nav .burger{width:var(--nav-h);height:var(--nav-h);margin:0}
+  .nav .menu{top:var(--nav-h);background:#0A0A0B}
+  .nav-cta{padding-inline:24px}
+  .nav-m-cta{display:block}
+  .nav .menu{padding:16px var(--in) 40px}
+  /* 18 Dec: mobile menu rows = H4 (Poppins 600, 20/19/17) per sheet §6 BayaNav (were Manrope 17) */
+  .nav .menu>li>a{width:100%;justify-content:space-between;font-family:var(--h);font-weight:600;font-size:var(--fs-h4);letter-spacing:-.0075em;padding:16px 0;border-bottom:1px solid var(--line);border-radius:0}
+  .nav .menu>li.nav-m-cta>a{justify-content:center;margin-top:24px;padding:16px;border:0;border-radius:var(--r4);background:#0086FF;color:#fff}
+}
+@media (max-width:600px){
+  :root{--nav-h:64px}
+  .nav-cta{display:none}
+  .nav .logo img{height:28px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .nav .mega,.nav .mega a,.nav .mega a>*,.nav .mega a::before,.nav-cta,.nav-cta svg{transition:none!important}
+  .nav .mega a{filter:none;transform:none}
+}
